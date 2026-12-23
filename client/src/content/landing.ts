@@ -66,9 +66,10 @@ export const previews = [
 
 export const authorBio = [
   'Juan Pablo Ibarra es un profesional de Recursos Humanos con más de 10 años de experiencia, 8 de ellos vinculados a la industria Oil & Gas.',
-  'Trabajó en selección y gestión de personas en empresas como Techint y Pecom.',
   'Creó Empleabilidad 360° para compartir herramientas reales y ayudar a las personas a desarrollar su empleabilidad, conseguir trabajo, crecer y desarrollarse profesionalmente.',
 ];
+
+export const authorCompanies = ['Techint', 'Pecom'];
 
 export const authorStats = [
   { value: '+10', label: 'Años en Recursos Humanos' },
