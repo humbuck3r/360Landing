@@ -1,5 +1,5 @@
 import { heroPoints, images } from '../../content/landing';
-import { discountLabel, type Offer } from '../../lib/offer';
+import { discountLabel, formatPrice, type Offer } from '../../lib/offer';
 import { ButtonLink } from '../ui/ButtonLink';
 import { Eyebrow } from '../ui/Eyebrow';
 import { Icon } from '../ui/Icon';
@@ -30,10 +30,23 @@ export function Hero({ offer }: { offer: Offer | null }) {
               </li>
             ))}
           </ul>
+          <div className={styles.offer}>
+            <img src={images.cover} alt="" width={745} height={1053} className={styles.thumb} />
+            <div>
+              {offer && (
+                <p className={styles.price}>
+                  {discount && <s className={styles.regular}>{formatPrice(offer, offer.regularPrice)}</s>}
+                  {formatPrice(offer, offer.price)}
+                </p>
+              )}
+              <p className={styles.detail}>Ebook digital de 94 páginas</p>
+            </div>
+          </div>
           <ButtonLink href="#comprar">
             Quiero mi ebook{discount && ` con ${discount}`} <Icon name="arrow" />
           </ButtonLink>
         </div>
+        <img src={images.cover} alt="Tapa del ebook Método 360°" width={745} height={1053} className={styles.cover} />
       </div>
     </section>
   );

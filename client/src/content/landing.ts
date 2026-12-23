@@ -3,6 +3,7 @@ import type { IconName } from '../components/ui/Icon';
 // Textos de la landing. Las imágenes están en client/public/images.
 export const images = {
   hero: '/images/hero.jpg',
+  cover: '/images/tapa.jpg',
   author: '/images/autor.jpg',
   simulator: '/images/hero.jpg',
 };
