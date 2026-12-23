@@ -15,6 +15,9 @@ export const heroPoints = [
   'Organizá tu búsqueda laboral con estrategia.',
 ];
 
+// Temas que trabaja el ebook: cinta que se desplaza al bajar.
+export const topics = ['CV', 'LinkedIn', 'Entrevistas', 'Contactos', 'Empresas', 'Oil & Gas'];
+
 // Datos reales del ebook y del autor.
 export const facts = [
   { value: '94', label: 'páginas' },

@@ -15,6 +15,7 @@ import { Problems } from './components/sections/Problems';
 import { Simulator } from './components/sections/Simulator';
 import { Terms } from './components/sections/Terms';
 import { Testimonials } from './components/sections/Testimonials';
+import { TopicsStrip } from './components/sections/TopicsStrip';
 import { useOffer } from './hooks/useOffer';
 import { useReveal } from './hooks/useReveal';
 
@@ -29,6 +30,7 @@ export function App() {
         <Hero offer={offer} />
         <Facts />
         <Problems />
+        <TopicsStrip />
         <Pillars />
         <Simulator />
         <Includes />
