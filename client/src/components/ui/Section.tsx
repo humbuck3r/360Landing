@@ -7,12 +7,15 @@ interface Props {
   tone?: 'dark' | 'muted' | 'green';
   width?: 'wide' | 'narrow';
   className?: string;
+  /** Foto de fondo, cubierta con un velo verde. */
+  background?: string;
 }
 
 /** Banda de ancho completo con su contenedor centrado; className se aplica al contenedor. */
-export function Section({ children, id, tone = 'dark', width = 'wide', className = '' }: Props) {
+export function Section({ children, id, tone = 'dark', width = 'wide', className = '', background }: Props) {
   return (
     <section id={id} className={`${styles.section} ${styles[tone] ?? ''}`}>
+      {background && <img src={background} alt="" loading="lazy" className={styles.background} />}
       <div className={`${styles.container} ${styles[width]} ${className}`}>{children}</div>
     </section>
   );
