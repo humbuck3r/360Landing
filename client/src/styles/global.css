@@ -12,7 +12,9 @@
   --primary-text: oklch(68% 0.11 172);
   --primary-dark: oklch(37% 0.065 174);
   --accent: oklch(64% 0.16 48);
-  --accent-dark: oklch(58% 0.155 46);
+  /* Naranja de compra: más oscuro que --accent para que se lea el texto blanco. */
+  --buy: oklch(56% 0.15 46);
+  --buy-dark: oklch(50% 0.14 46);
   --body: Inter, sans-serif;
   --heading: Poppins, sans-serif;
 }

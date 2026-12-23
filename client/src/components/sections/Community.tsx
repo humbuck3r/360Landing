@@ -13,7 +13,7 @@ export function Community() {
         intercambiar experiencias y conectar con personas interesadas en Oil &amp; Gas y el desarrollo profesional.
       </p>
       <p className={styles.note}>La comunidad es gratuita y abierta.</p>
-      <ButtonLink href={links.instagram} variant="accent">
+      <ButtonLink href={links.instagram} variant="outline">
         <Icon name="instagram" /> Seguinos en Instagram
       </ButtonLink>
     </Section>

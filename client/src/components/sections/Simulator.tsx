@@ -26,7 +26,7 @@ export function Simulator() {
             <li key={point}><Icon name="check" size={20} />{point}</li>
           ))}
         </ul>
-        <ButtonLink href={links.simulator} variant="accent">
+        <ButtonLink href={links.simulator} variant="outline">
           Hacer el simulador gratis <Icon name="arrow" />
         </ButtonLink>
         <p className={styles.note}>Sin registro. Ves tu resultado completo sin dejar tus datos.</p>

@@ -18,7 +18,7 @@ export function Preview() {
         ))}
       </div>
       {links.ebook && (
-        <ButtonLink href={links.ebook}>
+        <ButtonLink href={links.ebook} variant="outline">
           Conocer más sobre el ebook <Icon name="arrow" />
         </ButtonLink>
       )}

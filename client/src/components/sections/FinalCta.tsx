@@ -20,7 +20,7 @@ export function FinalCta({ offer }: { offer: Offer | null }) {
           <span className={styles.price}>{discount && 'AHORA: '}{formatPrice(offer, offer.price)}</span>
         </div>
       )}
-      <ButtonLink href={links.checkout} variant="accent" pulse>
+      <ButtonLink href={links.checkout} pulse>
         Quiero comprar el Método 360° <Icon name="arrow" />
       </ButtonLink>
     </Section>

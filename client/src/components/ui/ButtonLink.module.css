@@ -5,15 +5,15 @@
   text-transform: uppercase;
   transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.primary { background: var(--primary); }
-.accent { background: var(--accent); }
+.button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.buy { background: var(--buy); }
+.outline { border: 1px solid rgb(255 255 255 / 40%); }
 .block { width: 100%; text-align: left; }
 .pulse { animation: pulse 1.4s ease-in-out infinite; }
 
 @media (hover: hover) {
-  .primary:hover { background: var(--primary-dark); }
-  .accent:hover { background: var(--accent-dark); }
+  .buy:hover { background: var(--buy-dark); }
+  .outline:hover { border-color: var(--white); background: rgb(255 255 255 / 8%); }
 }
 @keyframes pulse {
   0%, to { opacity: 1; transform: scale(1); }
