@@ -5,7 +5,7 @@ import styles from './Faq.module.css';
 
 export function Faq() {
   return (
-    <Section width="narrow">
+    <Section tone="muted" width="narrow">
       <h2 className={styles.title}>Preguntas frecuentes</h2>
       {faq.map((item) => (
         <details key={item.question} className={styles.item}>

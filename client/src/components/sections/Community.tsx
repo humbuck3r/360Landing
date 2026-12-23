@@ -6,7 +6,7 @@ import styles from './Community.module.css';
 
 export function Community() {
   return (
-    <Section tone="muted" width="narrow" className={styles.content}>
+    <Section width="narrow" className={styles.content}>
       <h2>No estás solo/a en tu desarrollo profesional.</h2>
       <p className={styles.text}>
         También podés sumarte gratuitamente a la comunidad Empleabilidad 360°: un espacio para compartir información,

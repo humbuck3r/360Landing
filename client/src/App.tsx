@@ -29,8 +29,8 @@ export function App() {
         <Preview />
         <Author />
         <Pricing offer={offer} failed={failed} />
-        <Community />
         <Faq />
+        <Community />
         <FinalCta offer={offer} />
         <Terms />
       </main>
