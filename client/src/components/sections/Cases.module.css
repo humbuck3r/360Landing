@@ -1,4 +1,6 @@
 .title { max-width: 48rem; margin-top: 0.75rem; }
+.stat { display: flex; align-items: center; gap: 1rem; max-width: 26rem; margin-top: 1.5rem; color: var(--muted-foreground); }
+.stat strong { color: var(--primary-text); font: 700 3rem/1 var(--heading); }
 .cards { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
 .card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
 .person { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; }

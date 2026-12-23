@@ -114,6 +114,9 @@ export const authorStats = [
   { value: '8', label: 'Años en Oil & Gas' },
 ];
 
+// Dato del cliente: personas que pasaron por el programa (no por el ebook ni contratadas). Actualizar número y año juntos.
+export const programStat = { value: '78', text: 'personas pasaron por el programa Empleabilidad 360° en 2026.' };
+
 // Casos reales, con autorización de cada persona. Textos tal como los pasó el cliente: no agregar datos sin confirmar.
 export const cases = [
   {

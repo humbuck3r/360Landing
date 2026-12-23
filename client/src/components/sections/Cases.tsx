@@ -1,4 +1,4 @@
-import { cases } from '../../content/landing';
+import { cases, programStat } from '../../content/landing';
 import { Eyebrow } from '../ui/Eyebrow';
 import { Section } from '../ui/Section';
 import styles from './Cases.module.css';
@@ -8,6 +8,7 @@ export function Cases() {
     <Section id="casos">
       <Eyebrow>Casos de éxito</Eyebrow>
       <h2 className={styles.title}>Personas que dejaron de postularse al voleo.</h2>
+      <p className={styles.stat}><strong>{programStat.value}</strong> {programStat.text}</p>
       <ul className={styles.cards} data-reveal="wait">
         {cases.map((item) => (
           <li key={item.name} className={styles.card}>
