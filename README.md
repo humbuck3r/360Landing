@@ -43,5 +43,6 @@ La landing tiene su propio historial de git, con un guardado por cada cambio de 
 - `git checkout version-anterior`: copia del prototipo, antes de las mejoras.
 - `git checkout version-2`: primera ronda de mejoras.
 - `git checkout version-3`: segunda ronda (animaciones), antes de sumar páginas y textos del ebook.
+- `git checkout version-5`: con las páginas del ebook y el favicon, antes de los casos de éxito.
 - `git checkout main`: la última versión.
 - Lista de cambios: `git log --oneline`

@@ -1,4 +1,0 @@
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; margin-top: 3rem; }
-.card { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 2rem; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
-.name { font-weight: 500; }
-.role { color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }

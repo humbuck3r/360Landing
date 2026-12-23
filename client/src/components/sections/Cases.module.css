@@ -1,0 +1,25 @@
+.title { max-width: 48rem; margin-top: 0.75rem; }
+.cards { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+.card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
+.person { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; }
+.photo { flex-shrink: 0; width: 5.5rem; height: 5.5rem; border: 3px solid var(--accent); border-radius: 50%; object-fit: cover; }
+.name { font-size: 1.125rem; line-height: 1.5rem; }
+.role { margin-top: 0.25rem; color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
+.label { margin-bottom: 0.25rem; font-size: 0.75rem; font-weight: 500; line-height: 1rem; }
+.before { padding: 0 1.5rem 1.5rem; color: var(--muted-foreground); }
+.before .label { color: var(--accent); }
+/* Ocupa el alto que sobra para que las tarjetas terminen parejas. */
+.after { flex: 1; padding: 1.25rem 1.5rem 1.5rem; background: oklch(46% 0.08 172 / 22%); }
+.after .label { color: var(--primary-text); }
+.note { margin-top: 1.5rem; color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
+
+@media (min-width: 64rem) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Mismo alto para el "Antes" de las tres tarjetas, así los "Después" arrancan alineados. */
+  .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card { transition: translate 0.3s, border-color 0.3s; }
+  .card:hover { border-color: var(--primary-text); translate: 0 -6px; }
+}

@@ -2,6 +2,7 @@ import { BuyBar } from './components/layout/BuyBar';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { Author } from './components/sections/Author';
+import { Cases } from './components/sections/Cases';
 import { Community } from './components/sections/Community';
 import { Facts } from './components/sections/Facts';
 import { Faq } from './components/sections/Faq';
@@ -15,7 +16,6 @@ import { Pricing } from './components/sections/Pricing';
 import { Problems } from './components/sections/Problems';
 import { Simulator } from './components/sections/Simulator';
 import { Terms } from './components/sections/Terms';
-import { Testimonials } from './components/sections/Testimonials';
 import { TopicsStrip } from './components/sections/TopicsStrip';
 import { useOffer } from './hooks/useOffer';
 import { useReveal } from './hooks/useReveal';
@@ -38,7 +38,7 @@ export function App() {
         <Includes />
         <Preview />
         <Author />
-        <Testimonials />
+        <Cases />
         <Pricing offer={offer} failed={failed} />
         <Faq />
         <Community />

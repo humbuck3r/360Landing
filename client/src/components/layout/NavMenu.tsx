@@ -9,6 +9,7 @@ const items = [
   ...(links.simulator ? [{ id: 'simulador', label: 'Simulador' }] : []),
   { id: 'ebook', label: 'Ebook' },
   { id: 'autor', label: 'Autor' },
+  { id: 'casos', label: 'Casos' },
   { id: 'preguntas', label: 'Preguntas' },
   { id: 'comunidad', label: 'Comunidad' },
 ];

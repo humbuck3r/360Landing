@@ -114,9 +114,24 @@ export const authorStats = [
   { value: '8', label: 'Años en Oil & Gas' },
 ];
 
-// Testimonios reales, con permiso de cada persona. Mientras la lista esté vacía, la sección no se muestra.
-// Ejemplo: { quote: 'Lo que dijo', name: 'Nombre y apellido', role: 'Puesto o ciudad' }
-export const testimonials: { quote: string; name: string; role: string }[] = [];
+// Casos reales, con autorización de cada persona. Textos tal como los pasó el cliente: no agregar datos sin confirmar.
+export const cases = [
+  {
+    name: 'Ramiro Biscardi', role: 'Ingeniero junior · quería entrar', photo: '/images/caso-ramiro.jpg',
+    before: 'Recién recibido, no conseguía entrevistas ni sabía hacia dónde orientar su búsqueda.',
+    after: 'Con el Plan Base 360° empezó a tener entrevistas, hizo un assessment del grupo Techint y consiguió su primera oportunidad en la industria (diagrama 21x7).',
+  },
+  {
+    name: 'Joel Rodríguez', role: 'Quería su oportunidad en Oil & Gas', photo: '/images/caso-joel.jpg',
+    before: 'Buscaba una oportunidad en la industria sin obtener respuesta.',
+    after: 'Trabajó su empleabilidad con el Método 360° y consiguió su oportunidad en Oil & Gas.',
+  },
+  {
+    name: 'Cliber Rodríguez', role: 'Ingeniero extranjero · quería crecer', photo: '/images/caso-cliber.jpg',
+    before: 'Quería crecer en Oil & Gas y, a la vez, ganar calidad de vida.',
+    after: 'Trabajó su empleabilidad y dio un nuevo paso profesional en la industria.',
+  },
+];
 
 export const purchaseItems = [
   'Ebook digital Método 360°.',
