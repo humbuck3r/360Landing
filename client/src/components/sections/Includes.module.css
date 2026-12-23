@@ -24,3 +24,11 @@
   .pages { flex: 1; min-height: 16rem; }
   .pages img { width: 12rem; }
 }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card { transition: translate 0.3s, rotate 0.3s, border-color 0.3s; }
+  .card:hover { border-color: rgb(255 255 255 / 45%); rotate: -1deg; translate: 0 -6px; }
+  .pages img { transition: rotate 0.4s, translate 0.4s; }
+  .ebook:hover img:first-child { rotate: -9deg; translate: -0.75rem -0.5rem; }
+  .ebook:hover img:last-child { rotate: 11deg; translate: 0.75rem -0.5rem; }
+}

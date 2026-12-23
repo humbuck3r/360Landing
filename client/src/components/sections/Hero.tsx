@@ -15,7 +15,7 @@ export function Hero({ offer }: { offer: Offer | null }) {
         <div className={styles.copy} data-reveal="wait">
           <Eyebrow>Empleabilidad 360° Oil &amp; Gas</Eyebrow>
           <h1 className={styles.title}>
-            ¿Querés trabajar en Oil &amp; Gas o dar un próximo paso en tu carrera profesional?
+            ¿Querés trabajar en <span className={styles.mark}>Oil &amp; Gas</span> o dar un próximo paso en tu carrera profesional?
           </h1>
           <p className={styles.subtitle}>No alcanza con enviar CV. Necesitás una estrategia.</p>
           <p className={styles.lead}>
