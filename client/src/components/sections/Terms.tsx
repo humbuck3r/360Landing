@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { terms } from '../../content/landing';
 import { useHash } from '../../hooks/useHash';
-import { links } from '../../lib/config';
+import { links, phone } from '../../lib/config';
 import { externalProps } from '../../lib/links';
 import { Section } from '../ui/Section';
 import styles from './Terms.module.css';
@@ -35,7 +35,8 @@ export function Terms() {
           <h3>{terms.length + 1}. Contacto</h3>
           <p>
             Para consultas sobre tu compra o el material, escribinos por Instagram a{' '}
-            <a href={links.instagram} {...externalProps(links.instagram)}>@empleabilidad.360.oilgas</a>.
+            <a href={links.instagram} {...externalProps(links.instagram)}>@empleabilidad.360.oilgas</a>
+            {links.whatsapp && <> o por WhatsApp al <a href={links.whatsapp} {...externalProps(links.whatsapp)}>{phone}</a></>}.
           </p>
         </div>
         <p className={styles.last}>Al realizar la compra, aceptás estos términos y condiciones.</p>

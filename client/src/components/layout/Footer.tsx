@@ -1,4 +1,4 @@
-import { links } from '../../lib/config';
+import { links, phone } from '../../lib/config';
 import { externalProps } from '../../lib/links';
 import { Brand } from '../ui/Brand';
 import { Icon } from '../ui/Icon';
@@ -26,6 +26,11 @@ export function Footer() {
             <p id="pie-ayuda" className={styles.heading}>Ayuda</p>
             <a href="#preguntas">Preguntas frecuentes</a>
             <a href="#terminos">Términos y condiciones</a>
+            {links.whatsapp && (
+              <a href={links.whatsapp} {...externalProps(links.whatsapp)} className={styles.phone}>
+                <Icon name="whatsapp" size={18} /> {phone}
+              </a>
+            )}
           </nav>
         </div>
         <p className={styles.notice}>

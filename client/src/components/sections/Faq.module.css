@@ -5,3 +5,4 @@
 .item summary svg { flex-shrink: 0; color: var(--muted-foreground); transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1); }
 .item[open] summary svg { transform: rotate(180deg); }
 .answer { padding-bottom: 1rem; color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
+.contact { margin-top: 2rem; text-align: center; }

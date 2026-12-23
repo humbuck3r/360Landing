@@ -17,7 +17,7 @@ Abrir http://localhost:5175. En una PC nueva, copiar antes `client/.env.example`
 | Qué | Dónde |
 | --- | --- |
 | Precio y precio anterior (el % OFF y el ahorro se calculan solos) | `server/.env` |
-| Links de Hotmart, Instagram y WhatsApp, y direcciones del simulador y de la landing del ebook | `client/.env` |
+| Links de Hotmart e Instagram, número y grupo de WhatsApp, y direcciones del simulador y de la landing del ebook | `client/.env` |
 | Listas, preguntas frecuentes, términos e imágenes | `client/src/content/landing.ts` |
 | Títulos y párrafos de cada sección | `client/src/components/sections/` |
 | Título y descripción para Google y redes (dice "20% OFF" fijo) | `client/index.html` |

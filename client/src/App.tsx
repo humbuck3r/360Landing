@@ -1,6 +1,7 @@
 import { BuyBar } from './components/layout/BuyBar';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
+import { WhatsAppButton } from './components/layout/WhatsAppButton';
 import { Author } from './components/sections/Author';
 import { Cases } from './components/sections/Cases';
 import { Community } from './components/sections/Community';
@@ -47,6 +48,7 @@ export function App() {
       </main>
       <Footer />
       <BuyBar offer={offer} />
+      <WhatsAppButton />
     </>
   );
 }
