@@ -15,7 +15,7 @@ export function Problems() {
           presentar su perfil, acercarse a las empresas o gestionar sus próximos pasos.
         </p>
       </div>
-      <div className={styles.rows}>
+      <div className={styles.rows} data-reveal="wait">
         {problems.map((problem) => (
           <div key={problem.before} className={styles.row}>
             <div className={`${styles.side} ${styles.before}`}>

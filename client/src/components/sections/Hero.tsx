@@ -12,7 +12,7 @@ export function Hero({ offer }: { offer: Offer | null }) {
       <img src={images.hero} alt="" width={1280} height={1600} className={styles.image} />
       <div className={styles.shade} />
       <div className={styles.inner}>
-        <div className={styles.copy}>
+        <div className={styles.copy} data-reveal="wait">
           <Eyebrow>Empleabilidad 360° Oil &amp; Gas</Eyebrow>
           <h1 className={styles.title}>
             ¿Querés trabajar en Oil &amp; Gas o dar un próximo paso en tu carrera profesional?

@@ -41,7 +41,7 @@ export function Pricing({ offer, failed }: { offer: Offer | null; failed: boolea
         </div>
       </div>
       <h3 className={styles.stepsTitle}>Cómo es la compra</h3>
-      <ol className={styles.steps}>
+      <ol className={styles.steps} data-reveal="wait">
         {purchaseSteps.map((step) => (
           <li key={step.title}>
             <span className={styles.stepIcon}><Icon name={step.icon} size={20} /></span>

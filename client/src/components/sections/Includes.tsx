@@ -9,7 +9,7 @@ export function Includes() {
   return (
     <Section tone="green">
       <h2 className={styles.title}>Todo lo que necesitás para empezar a trabajar tu empleabilidad.</h2>
-      <div className={styles.cards}>
+      <div className={styles.cards} data-reveal="wait">
         {includes.map((item) => (
           <div key={item.title} className={`${styles.card} ${layout[item.layout]}`}>
             <Icon name={item.icon} size={32} strokeWidth={1.6} className={styles.icon} />

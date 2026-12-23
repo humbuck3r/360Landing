@@ -16,9 +16,11 @@ import { Simulator } from './components/sections/Simulator';
 import { Terms } from './components/sections/Terms';
 import { Testimonials } from './components/sections/Testimonials';
 import { useOffer } from './hooks/useOffer';
+import { useReveal } from './hooks/useReveal';
 
 export function App() {
   const { offer, failed } = useOffer();
+  useReveal();
 
   return (
     <>

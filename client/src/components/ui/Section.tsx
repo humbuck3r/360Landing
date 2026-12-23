@@ -16,7 +16,7 @@ export function Section({ children, id, tone = 'dark', width = 'wide', className
   return (
     <section id={id} className={`${styles.section} ${styles[tone] ?? ''}`}>
       {background && <img src={background} alt="" loading="lazy" className={styles.background} />}
-      <div className={`${styles.container} ${styles[width]} ${className}`}>{children}</div>
+      <div className={`${styles.container} ${styles[width]} ${className}`} data-reveal="wait">{children}</div>
     </section>
   );
 }

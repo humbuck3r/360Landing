@@ -8,16 +8,6 @@
 .wide { max-width: 72rem; }
 .narrow { max-width: 48rem; }
 
-/* Aparición suave al bajar. Donde no hay soporte, el contenido se ve directamente. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .container { animation: appear linear both; animation-timeline: view(); animation-range: entry 0% entry 14rem; }
-  }
-}
-@keyframes appear {
-  from { opacity: 0; translate: 0 1.5rem; }
-}
-
 @media (min-width: 48rem) {
   .section { padding-block: 6.5rem; }
 }

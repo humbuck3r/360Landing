@@ -34,3 +34,16 @@ img { max-width: 100%; height: auto; }
 @media (min-width: 48rem) {
   h2 { font-size: 2.75rem; line-height: 1.15; }
 }
+
+/* Los hijos de [data-reveal] entran de a uno al llegar a la pantalla (ver hooks/useReveal.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='wait'] > :not([data-reveal]) { opacity: 0; }
+  [data-reveal='seen'] > :not([data-reveal]) { animation: rise 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) backwards; }
+  [data-reveal='seen'] > :nth-child(2) { animation-delay: 0.1s; }
+  [data-reveal='seen'] > :nth-child(3) { animation-delay: 0.2s; }
+  [data-reveal='seen'] > :nth-child(4) { animation-delay: 0.3s; }
+  [data-reveal='seen'] > :nth-child(n + 5) { animation-delay: 0.4s; }
+}
+@keyframes rise {
+  from { opacity: 0; scale: 0.94; translate: 0 3rem; }
+}

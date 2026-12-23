@@ -9,7 +9,7 @@ export function Pillars() {
     <Section id="metodo">
       <Eyebrow>Los tres pilares del Método 360°</Eyebrow>
       <h2 className={styles.title}>Una metodología para gestionar tu empleabilidad.</h2>
-      <ol className={styles.steps}>
+      <ol className={styles.steps} data-reveal="wait">
         {pillars.map((pillar, index) => (
           <li key={pillar.title} className={styles.step}>
             <span className={styles.icon}><Icon name={pillar.icon} size={24} /></span>

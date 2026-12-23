@@ -12,7 +12,7 @@ export function Preview() {
   return (
     <Section id="ebook">
       <h2 className={styles.title}>Descubrí qué vas a encontrar dentro del Método 360°.</h2>
-      <div className={styles.gallery} role="region" aria-label="Páginas de muestra del ebook">
+      <div className={styles.gallery} role="region" aria-label="Páginas de muestra del ebook" data-reveal="wait">
         {previews.map((page, index) => (
           <figure key={page.src} className={styles.page}>
             <button type="button" className={styles.open} onClick={() => setOpen(index)} aria-label={`Ampliar: ${page.caption}`}>
