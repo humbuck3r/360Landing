@@ -1,13 +1,15 @@
 .title { max-width: 48rem; }
-.gallery { display: grid; gap: 1.25rem; margin-top: 3rem; }
-.page { overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
+/* En el celular es un carrusel que llega hasta los bordes de la pantalla. */
+.gallery { display: flex; gap: 1rem; margin: 2rem -1.25rem 0; padding: 0 1.25rem 0.75rem; overflow-x: auto; scroll-padding: 0 1.25rem; scroll-snap-type: x mandatory; scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
+.gallery:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.page { flex: 0 0 78%; scroll-snap-align: start; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
 .page img { width: 100%; aspect-ratio: 579 / 819; object-fit: cover; object-position: top; }
 .page figcaption { padding: 0.75rem 1rem; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
-.page:first-child img { aspect-ratio: 745 / 1053; }
 
 @media (min-width: 40rem) {
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 3rem 0 0; padding: 0; overflow: visible; }
   .page:first-child { grid-column: span 2; }
+  .page:first-child img { aspect-ratio: 745 / 1053; }
 }
 @media (min-width: 64rem) {
   .gallery { grid-template-columns: 2fr 1fr 1fr; }

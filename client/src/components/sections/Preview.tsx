@@ -9,7 +9,7 @@ export function Preview() {
   return (
     <Section>
       <h2 className={styles.title}>Descubrí qué vas a encontrar dentro del Método 360°.</h2>
-      <div className={styles.gallery}>
+      <div className={styles.gallery} role="region" aria-label="Páginas de muestra del ebook" tabIndex={0}>
         {previews.map((page) => (
           <figure key={page.src} className={styles.page}>
             <img src={page.src} alt={page.alt} loading="lazy" />
