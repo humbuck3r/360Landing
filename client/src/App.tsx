@@ -12,6 +12,7 @@ import { Pricing } from './components/sections/Pricing';
 import { Problems } from './components/sections/Problems';
 import { Simulator } from './components/sections/Simulator';
 import { Terms } from './components/sections/Terms';
+import { Testimonials } from './components/sections/Testimonials';
 import { useOffer } from './hooks/useOffer';
 
 export function App() {
@@ -28,6 +29,7 @@ export function App() {
         <Includes />
         <Preview />
         <Author />
+        <Testimonials />
         <Pricing offer={offer} failed={failed} />
         <Faq />
         <Community />

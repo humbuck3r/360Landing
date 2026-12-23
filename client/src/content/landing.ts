@@ -61,6 +61,10 @@ export const authorStats = [
   { value: '8', label: 'Años en Oil & Gas' },
 ];
 
+// Testimonios reales, con permiso de cada persona. Mientras la lista esté vacía, la sección no se muestra.
+// Ejemplo: { quote: 'Lo que dijo', name: 'Nombre y apellido', role: 'Puesto o ciudad' }
+export const testimonials: { quote: string; name: string; role: string }[] = [];
+
 export const purchaseItems = [
   'Ebook digital Método 360°.',
   'Ejercicios prácticos.',
