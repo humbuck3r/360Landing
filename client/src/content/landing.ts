@@ -16,7 +16,7 @@ export const heroPoints = [
 ];
 
 // Temas que trabaja el ebook: cinta que se desplaza al bajar.
-export const topics = ['CV', 'LinkedIn', 'Entrevistas', 'Contactos', 'Empresas', 'Oil & Gas'];
+export const topics = ['CV', 'LinkedIn', 'Entrevistas', 'Contactos', 'Psicotécnicos', 'Preocupacionales', 'Primeros 30 días', 'Oil & Gas'];
 
 // Datos reales del ebook y del autor.
 export const facts = [
@@ -82,7 +82,7 @@ export const simulatorExample = { score: 72, levels: ['Base', 'Profesional', 'Pr
 // layout: 'ebook' es la tarjeta grande con las páginas; 'wide' ocupa dos columnas.
 export const includes: { layout: 'ebook' | 'normal' | 'wide'; icon: IconName; title: string; text: string }[] = [
   { layout: 'ebook', icon: 'file', title: 'Ebook digital', text: 'Más de 90 páginas con contenidos, recomendaciones y herramientas para gestionar tu empleabilidad.' },
-  { layout: 'normal', icon: 'pen', title: 'Ejercicios prácticos', text: 'Actividades para trabajar tu CV, LinkedIn, presentación profesional y estrategia de búsqueda.' },
+  { layout: 'normal', icon: 'pen', title: 'Ejercicios prácticos', text: 'Actividades para trabajar tu CV, LinkedIn, presentación profesional y estrategia de búsqueda, con un checklist al cierre de cada módulo.' },
   { layout: 'normal', icon: 'chat', title: 'Comunidad WhatsApp', text: 'Acceso gratuito a la comunidad Empleabilidad 360° para compartir información, experiencias y conectar.' },
   { layout: 'wide', icon: 'video', title: 'Encuentro grupal', text: 'Un encuentro grupal online único de 45 minutos, donde vamos a despejar dudas sobre el material, explicar cómo ejecutar cada módulo y anticipar los errores o dificultades más frecuentes que pueden aparecer durante el proceso, para que sepas cómo superarlos.' },
 ];
@@ -103,6 +103,9 @@ export const authorBio = [
   'Juan Pablo Ibarra es un profesional de Recursos Humanos con más de 10 años de experiencia, 8 de ellos vinculados a la industria Oil & Gas.',
   'Creó Empleabilidad 360° para compartir herramientas reales y ayudar a las personas a desarrollar su empleabilidad, conseguir trabajo, crecer y desarrollarse profesionalmente.',
 ];
+
+// Frase del cierre del módulo 3 del ebook.
+export const authorQuote = 'No es el que más CV manda. Es el que mejor estrategia tiene.';
 
 export const authorCompanies = ['Techint', 'Pecom'];
 
@@ -136,6 +139,8 @@ export const purchaseSteps: { icon: IconName; title: string; text: string }[] = 
 
 export const faq = [
   { question: '¿Necesito experiencia en Oil & Gas?', answer: 'No. Está pensado tanto para quienes quieren ingresar a la industria como para quienes ya trabajan en ella y buscan crecer o cambiar laboralmente.' },
+  { question: 'Vengo de otro rubro, ¿me sirve?', answer: 'Sí. El módulo 1 dedica un apartado a traducir la experiencia de otros sectores, como construcción, transporte, gastronomía o fábrica, al idioma de Oil & Gas.' },
+  { question: '¿Cuánto tiempo necesito para aplicarlo?', answer: 'El ebook trae un plan de 30 días, organizado semana a semana. El ritmo recomendado es de 30 a 60 minutos por día.' },
   { question: '¿Cómo recibo el ebook?', answer: 'Una vez confirmado el pago, recibirás el acceso al material digital.' },
   { question: '¿Incluye un encuentro grupal?', answer: 'Sí. Incluye un encuentro grupal online único de 45 minutos, donde vamos a despejar dudas sobre el material, explicar cómo ejecutar cada módulo y anticipar los errores o dificultades más frecuentes que pueden aparecer durante el proceso.' },
   { question: '¿La comunidad tiene costo?', answer: 'No. La comunidad de WhatsApp es gratuita y abierta. El encuentro grupal es un beneficio para compradores.' },

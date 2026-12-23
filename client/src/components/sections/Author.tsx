@@ -1,4 +1,4 @@
-import { authorBio, authorCompanies, authorStats, images } from '../../content/landing';
+import { authorBio, authorCompanies, authorQuote, authorStats, images } from '../../content/landing';
 import { Eyebrow } from '../ui/Eyebrow';
 import { Section } from '../ui/Section';
 import styles from './Author.module.css';
@@ -23,6 +23,7 @@ export function Author() {
         <div className={styles.bio}>
           {authorBio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
+        <blockquote className={styles.quote}>“{authorQuote}”</blockquote>
         <div className={styles.track}>
           <p className={styles.label}>Trabajó en selección y gestión de personas en empresas como</p>
           <ul className={styles.companies}>
