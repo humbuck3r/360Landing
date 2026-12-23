@@ -1,0 +1,24 @@
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  margin-top: 2rem; padding: 1rem 1.75rem; border-radius: 10px; color: var(--white);
+  font-size: 0.875rem; font-weight: 500; line-height: 1.25rem; letter-spacing: 0.025em;
+  text-transform: uppercase;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.primary { background: var(--primary); }
+.accent { background: var(--accent); }
+.block { width: 100%; text-align: left; }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+
+@media (hover: hover) {
+  .primary:hover { background: var(--primary-dark); }
+  .accent:hover { background: var(--accent-dark); }
+}
+@keyframes pulse {
+  0%, to { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+}

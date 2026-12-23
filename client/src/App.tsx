@@ -1,0 +1,40 @@
+import { Footer } from './components/layout/Footer';
+import { Header } from './components/layout/Header';
+import { Author } from './components/sections/Author';
+import { Community } from './components/sections/Community';
+import { Faq } from './components/sections/Faq';
+import { FinalCta } from './components/sections/FinalCta';
+import { Hero } from './components/sections/Hero';
+import { Includes } from './components/sections/Includes';
+import { Pillars } from './components/sections/Pillars';
+import { Preview } from './components/sections/Preview';
+import { Pricing } from './components/sections/Pricing';
+import { Problems } from './components/sections/Problems';
+import { Simulator } from './components/sections/Simulator';
+import { Terms } from './components/sections/Terms';
+import { useOffer } from './hooks/useOffer';
+
+export function App() {
+  const { offer, failed } = useOffer();
+
+  return (
+    <>
+      <Header offer={offer} />
+      <main>
+        <Hero offer={offer} />
+        <Problems />
+        <Pillars />
+        <Simulator />
+        <Includes />
+        <Preview />
+        <Author />
+        <Pricing offer={offer} failed={failed} />
+        <Community />
+        <Faq />
+        <FinalCta offer={offer} />
+        <Terms />
+      </main>
+      <Footer />
+    </>
+  );
+}

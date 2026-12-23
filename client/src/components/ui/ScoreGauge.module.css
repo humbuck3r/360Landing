@@ -1,0 +1,7 @@
+.gauge { position: relative; width: 100%; max-width: 18rem; margin: 0 auto; }
+.gauge svg { width: 100%; }
+.track { stroke: rgb(255 255 255 / 15%); }
+.fill { stroke: var(--accent); }
+.score { position: absolute; inset: auto 0 0; text-align: center; }
+.value { font: 700 3.75rem/1 var(--heading); }
+.total { color: var(--muted-foreground); font-size: 1.25rem; }

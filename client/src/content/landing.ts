@@ -1,0 +1,88 @@
+import type { IconName } from '../components/ui/Icon';
+
+// Textos de la landing. Las imágenes están en client/public/images.
+export const images = {
+  hero: '/images/hero.jpg',
+  author: '/images/autor.jpg',
+  simulator: '/images/hero.jpg',
+};
+
+export const heroPoints = [
+  'Mejorá tu CV y perfil profesional.',
+  'Aprendé a posicionarte en Oil & Gas.',
+  'Organizá tu búsqueda laboral con estrategia.',
+];
+
+export const problems = [
+  'Enviás CV y no recibís respuestas.',
+  'No sabés cómo destacar tu experiencia.',
+  'No tenés una estrategia clara para acercarte a las empresas.',
+];
+
+export const pillars = [
+  { title: 'Lo que sabés hacer.', text: 'Identificá tus fortalezas, competencias y experiencia. Trabajá tu CV y aprendé a comunicar lo que podés aportar.' },
+  { title: 'Cómo lo mostrás.', text: 'Mejorá tu presentación profesional, optimizá LinkedIn y comunicá tu propuesta de valor.' },
+  { title: 'Cómo te movés.', text: 'Organizá tu búsqueda, identificá empresas, desarrollá contactos y preparate para entrevistas.' },
+];
+
+export const simulatorPoints = [
+  'Un puntaje de 0 a 100 y tu nivel: Base, Profesional o Premium.',
+  'Tus fortalezas y los puntos donde te conviene enfocarte.',
+  'Cuánto te falta para llegar al siguiente nivel.',
+];
+
+// Resultado de muestra que se dibuja en la sección del simulador.
+export const simulatorExample = { score: 72, levels: ['Base', 'Profesional', 'Premium'], level: 'Profesional' };
+
+export const includes: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'file', title: 'Ebook digital', text: 'Más de 90 páginas con contenidos, recomendaciones y herramientas para gestionar tu empleabilidad.' },
+  { icon: 'pen', title: 'Ejercicios prácticos', text: 'Actividades para trabajar tu CV, LinkedIn, presentación profesional y estrategia de búsqueda.' },
+  { icon: 'video', title: 'Encuentro grupal', text: 'Un encuentro grupal online único de 45 minutos, donde vamos a despejar dudas sobre el material, explicar cómo ejecutar cada módulo y anticipar los errores o dificultades más frecuentes que pueden aparecer durante el proceso, para que sepas cómo superarlos.' },
+  { icon: 'chat', title: 'Comunidad WhatsApp', text: 'Acceso gratuito a la comunidad Empleabilidad 360° para compartir información, experiencias y conectar.' },
+];
+
+// La primera es la tapa: se muestra más grande que el resto.
+export const previews = [
+  { src: '/images/tapa.jpg', alt: 'Tapa del ebook Método 360°', caption: 'Tapa del ebook · 94 páginas' },
+  { src: '/images/indice.jpg', alt: 'Índice: los 5 módulos del método', caption: 'Índice: los 5 módulos del método' },
+  { src: '/images/como-funciona.jpg', alt: 'Cómo funciona el Método 360°', caption: 'Cómo funciona el Método 360°' },
+  { src: '/images/modulo-01.jpg', alt: 'Módulo 01 · Tu base profesional', caption: 'Módulo 01 · Tu base profesional' },
+  { src: '/images/checklists.jpg', alt: 'Checklists al final de cada módulo', caption: 'Checklists al final de cada módulo' },
+];
+
+export const authorBio = [
+  'Juan Pablo Ibarra es un profesional de Recursos Humanos con más de 10 años de experiencia, 8 de ellos vinculados a la industria Oil & Gas.',
+  'Trabajó en selección y gestión de personas en empresas como Techint y Pecom.',
+  'Creó Empleabilidad 360° para compartir herramientas reales y ayudar a las personas a desarrollar su empleabilidad, conseguir trabajo, crecer y desarrollarse profesionalmente.',
+];
+
+export const authorStats = [
+  { value: '+10', label: 'Años en Recursos Humanos' },
+  { value: '8', label: 'Años en Oil & Gas' },
+];
+
+export const purchaseItems = [
+  'Ebook digital Método 360°.',
+  'Ejercicios prácticos.',
+  'Encuentro grupal online de 45 minutos.',
+  'Acceso a comunidad de WhatsApp.',
+];
+
+export const faq = [
+  { question: '¿Necesito experiencia en Oil & Gas?', answer: 'No. Está pensado tanto para quienes quieren ingresar a la industria como para quienes ya trabajan en ella y buscan crecer o cambiar laboralmente.' },
+  { question: '¿Cómo recibo el ebook?', answer: 'Una vez confirmado el pago, recibirás el acceso al material digital.' },
+  { question: '¿Incluye un encuentro grupal?', answer: 'Sí. Incluye un encuentro grupal online único de 45 minutos, donde vamos a despejar dudas sobre el material, explicar cómo ejecutar cada módulo y anticipar los errores o dificultades más frecuentes que pueden aparecer durante el proceso.' },
+  { question: '¿La comunidad tiene costo?', answer: 'No. La comunidad de WhatsApp es gratuita y abierta. El encuentro grupal es un beneficio para compradores.' },
+  { question: '¿Me garantiza conseguir trabajo?', answer: 'No es una agencia de empleo ni un servicio de colocación laboral. Es una herramienta para aprender a gestionar mejor tu empleabilidad y desarrollar tus propias oportunidades.' },
+];
+
+// El punto 8 (Contacto) lleva un link y está en components/sections/Terms.tsx.
+export const terms = [
+  { title: 'Producto', text: 'El Método 360° – Empleabilidad Oil & Gas es un producto digital creado por Juan Pablo Ibarra. Incluye un ebook en formato digital con ejercicios prácticos, un encuentro grupal online único de 45 minutos y acceso gratuito a la comunidad de WhatsApp Empleabilidad 360°.' },
+  { title: 'Compra y pago', text: 'La compra y el pago se realizan a través de la plataforma Hotmart, que procesa la transacción de forma segura. El precio publicado está expresado en pesos argentinos (ARS). Los medios de pago disponibles son los que ofrece Hotmart al momento de la compra.' },
+  { title: 'Entrega', text: 'Al tratarse de un producto digital, no hay envío físico. Una vez confirmado el pago, recibirás el acceso al material en el correo electrónico que ingresaste al comprar. Si no lo recibís, revisá la carpeta de spam o escribinos.' },
+  { title: 'Encuentro grupal', text: 'El encuentro grupal es un beneficio exclusivo para compradores. Se realiza una única vez, de forma online y con una duración de 45 minutos. La fecha y el horario se comunican a los compradores por los canales de contacto del proyecto. No participar del encuentro no da derecho a reprogramación individual ni a reembolso.' },
+  { title: 'Uso del material', text: 'El material es para uso personal. No está permitido copiarlo, revenderlo, compartirlo ni distribuirlo, total o parcialmente, sin autorización por escrito del autor. Todos los contenidos están protegidos por los derechos de propiedad intelectual.' },
+  { title: 'Alcance y resultados', text: 'Empleabilidad 360° no es una agencia de empleo ni un servicio de colocación laboral. El Método 360° brinda herramientas para gestionar la empleabilidad y el desarrollo profesional, pero no garantiza contrataciones, entrevistas, ingresos a empresas ni resultados económicos. Los resultados dependen de la aplicación personal de cada persona y de las condiciones del mercado.' },
+  { title: 'Reembolsos', text: 'Las solicitudes de reembolso se gestionan a través de Hotmart, de acuerdo con su política de garantía vigente y con la normativa de defensa del consumidor aplicable.' },
+];

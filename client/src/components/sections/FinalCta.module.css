@@ -1,0 +1,6 @@
+.content { text-align: center; }
+.text { margin-top: 1.25rem; color: rgb(255 255 255 / 80%); }
+.offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-top: 2rem; }
+.badge { padding: 0.25rem 0.75rem; border-radius: 8px; background: var(--accent); font-family: var(--heading); font-weight: 700; }
+.regular { color: rgb(255 255 255 / 60%); }
+.price { font: 700 1.875rem/2.25rem var(--heading); }

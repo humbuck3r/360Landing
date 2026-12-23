@@ -1,0 +1,10 @@
+.header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border); background: oklch(13% 0 0 / 80%); backdrop-filter: blur(8px); }
+.inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 72rem; margin: 0 auto; padding: 0.75rem 1.25rem; }
+.offer { display: none; padding: 0.5rem 1rem; border-radius: 10px; background: var(--accent); color: var(--white); font-size: 0.75rem; font-weight: 500; line-height: 1rem; }
+
+@media (min-width: 40rem) {
+  .offer { display: inline-flex; }
+}
+@media (hover: hover) {
+  .offer:hover { background: var(--accent-dark); }
+}
