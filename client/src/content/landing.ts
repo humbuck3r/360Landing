@@ -88,11 +88,14 @@ export const includes: { layout: 'ebook' | 'normal' | 'wide'; icon: IconName; ti
 ];
 
 // La primera es la tapa: se muestra más grande que el resto.
+// Los adelantos tienen la parte de abajo borroneada en la propia imagen: el contenido completo no se publica.
 export const previews = [
   { src: '/images/tapa.jpg', alt: 'Tapa del ebook Método 360°', caption: 'Tapa del ebook · 94 páginas' },
-  { src: '/images/indice.jpg', alt: 'Índice: los 5 módulos del método', caption: 'Índice: los 5 módulos del método' },
   { src: '/images/como-funciona.jpg', alt: 'Cómo funciona el Método 360°', caption: 'Cómo funciona el Método 360°' },
-  { src: '/images/modulo-01.jpg', alt: 'Módulo 01 · Tu base profesional', caption: 'Módulo 01 · Tu base profesional' },
+  { src: '/images/adelanto-puestos.jpg', alt: 'Adelanto de la página 1.5: los niveles de puestos, de ingreso a conducción', caption: 'Adelanto 1.5 · Puestos: por dónde se entra' },
+  { src: '/images/adelanto-ats.jpg', alt: 'Adelanto de la página 2.5: qué es un ATS', caption: 'Adelanto 2.5 · ATS y palabras clave' },
+  { src: '/images/adelanto-diagnostico.jpg', alt: 'Adelanto de la página 3.8: embudo de postulaciones, respuestas, entrevistas y ofertas', caption: 'Adelanto 3.8 · Dónde se traba tu búsqueda' },
+  { src: '/images/adelanto-30-dias.jpg', alt: 'Adelanto de la página 4.11: la primera semana de trabajo', caption: 'Adelanto 4.11 · Tus primeros 30 días' },
   { src: '/images/checklists.jpg', alt: 'Checklists al final de cada módulo', caption: 'Checklists al final de cada módulo' },
 ];
 

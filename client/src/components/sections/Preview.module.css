@@ -15,7 +15,7 @@
   .page:first-child img { aspect-ratio: 745 / 1053; }
 }
 @media (min-width: 64rem) {
-  .gallery { grid-template-columns: 2fr 1fr 1fr; }
+  .gallery { grid-template-columns: 2fr 1fr 1fr 1fr; }
   .page:first-child { grid-column: span 1; grid-row: span 2; }
   .page:first-child .open { height: calc(100% - 2.75rem); }
   .page:first-child img { height: 100%; aspect-ratio: auto; }
