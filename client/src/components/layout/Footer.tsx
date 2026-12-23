@@ -12,16 +12,22 @@ export function Footer() {
           <div>
             <Brand onDark />
             <p className={styles.by}>por Juan Pablo Ibarra</p>
+            <a href={links.instagram} {...externalProps(links.instagram)} aria-label="Instagram" className={styles.social}>
+              <Icon name="instagram" size={20} />
+            </a>
           </div>
-          <a href={links.instagram} {...externalProps(links.instagram)} aria-label="Instagram" className={styles.social}>
-            <Icon name="instagram" />
-          </a>
+          <nav className={styles.links} aria-labelledby="pie-recursos">
+            <p id="pie-recursos" className={styles.heading}>Recursos</p>
+            {links.ebook && <a href={links.ebook} {...externalProps(links.ebook)}>Ebook Método 360°</a>}
+            {links.simulator && <a href={links.simulator} {...externalProps(links.simulator)}>Simulador</a>}
+            <a href="#comunidad">Comunidad</a>
+          </nav>
+          <nav className={styles.links} aria-labelledby="pie-ayuda">
+            <p id="pie-ayuda" className={styles.heading}>Ayuda</p>
+            <a href="#preguntas">Preguntas frecuentes</a>
+            <a href="#terminos">Términos y condiciones</a>
+          </nav>
         </div>
-        <nav className={styles.links} aria-label="Enlaces del pie">
-          {links.simulator && <a href={links.simulator} {...externalProps(links.simulator)}>Simulador</a>}
-          {links.ebook && <a href={links.ebook} {...externalProps(links.ebook)}>Ebook Método 360°</a>}
-          <a href="#terminos">Términos y condiciones</a>
-        </nav>
         <p className={styles.notice}>
           Empleabilidad 360° no garantiza contrataciones ni ingresos a empresas. El Método 360° proporciona herramientas
           para gestionar la empleabilidad y el desarrollo profesional.

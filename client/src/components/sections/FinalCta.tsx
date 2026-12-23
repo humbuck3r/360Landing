@@ -1,3 +1,4 @@
+import { images } from '../../content/landing';
 import { links } from '../../lib/config';
 import { discountLabel, formatPrice, type Offer } from '../../lib/offer';
 import { ButtonLink } from '../ui/ButtonLink';
@@ -8,7 +9,7 @@ import styles from './FinalCta.module.css';
 export function FinalCta({ offer }: { offer: Offer | null }) {
   const discount = discountLabel(offer);
   return (
-    <Section tone="green" width="narrow" className={styles.content}>
+    <Section tone="green" width="narrow" background={images.hero} className={styles.content}>
       <h2>Tu próximo paso profesional empieza por cómo gestionás tu empleabilidad.</h2>
       <p className={styles.text}>
         Conocé tu perfil, aprendé a mostrarlo y desarrollá una estrategia para acercarte a nuevas oportunidades.
