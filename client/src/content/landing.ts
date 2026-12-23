@@ -23,9 +23,12 @@ export const facts = [
 ];
 
 export const problems = [
-  'Enviás CV y no recibís respuestas.',
-  'No sabés cómo destacar tu experiencia.',
-  'No tenés una estrategia clara para acercarte a las empresas.',
+  { before: 'Enviás CV y no recibís respuestas.', after: 'Mejorás tu CV y tu perfil profesional.' },
+  { before: 'No sabés cómo destacar tu experiencia.', after: 'Aprendés a comunicar lo que podés aportar.' },
+  {
+    before: 'No tenés una estrategia clara para acercarte a las empresas.',
+    after: 'Organizás tu búsqueda, identificás empresas y desarrollás contactos.',
+  },
 ];
 
 export const pillars = [
