@@ -1,8 +1,16 @@
-.menu { display: none; }
+.toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--border); border-radius: 10px; background: none; color: var(--white); cursor: pointer; }
+.toggle:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.menu { position: absolute; inset: 100% 0 auto; display: none; padding: 0.5rem 1.25rem 1rem; border-bottom: 1px solid var(--border); background: var(--card); }
+.open { display: grid; }
+.menu a { padding: 0.75rem 0; font-weight: 500; }
+.menu a + a { border-top: 1px solid var(--border); }
+.menu .active { color: var(--primary-text); }
 
 @media (min-width: 64rem) {
-  .menu { display: flex; gap: 1.75rem; margin-left: auto; margin-right: 0.75rem; color: var(--muted-foreground); font-size: 0.875rem; font-weight: 500; }
-  .menu a { padding: 0.5rem 0; }
+  .toggle { display: none; }
+  .menu { position: static; display: flex; gap: 1.75rem; padding: 0; border: 0; background: none; color: var(--muted-foreground); font-size: 0.875rem; }
+  .menu a { padding: 0.75rem 0; }
+  .menu a + a { border: 0; }
 }
 @media (hover: hover) {
   .menu a:hover { color: var(--white); }

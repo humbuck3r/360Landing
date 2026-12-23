@@ -8,8 +8,10 @@ export function Header({ offer }: { offer: Offer | null }) {
     <header className={styles.header}>
       <div className={styles.inner}>
         <Brand />
-        <NavMenu />
-        <a href="#comprar" className={styles.offer}>{discountLabel(offer) ?? 'Comprar'}</a>
+        <div className={styles.actions}>
+          <a href="#comprar" className={styles.offer}>{discountLabel(offer) ?? 'Comprar'}</a>
+          <NavMenu />
+        </div>
       </div>
     </header>
   );
