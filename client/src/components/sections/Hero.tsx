@@ -30,7 +30,7 @@ export function Hero({ offer }: { offer: Offer | null }) {
               </li>
             ))}
           </ul>
-          <ButtonLink href="#comprar" pulse>
+          <ButtonLink href="#comprar">
             Quiero mi ebook{discount && ` con ${discount}`} <Icon name="arrow" />
           </ButtonLink>
         </div>

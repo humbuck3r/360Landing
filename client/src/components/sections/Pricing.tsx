@@ -29,7 +29,7 @@ export function Pricing({ offer, failed }: { offer: Offer | null; failed: boolea
             <li key={item}><Icon name="check" size={20} />{item}</li>
           ))}
         </ul>
-        <ButtonLink href={links.checkout} pulse block>
+        <ButtonLink href={links.checkout} block>
           Quiero mi ebook{discount && ` con ${discount}`} <Icon name="arrow" />
         </ButtonLink>
         <p className={`${styles.small} ${styles.secure}`}>
