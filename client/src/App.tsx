@@ -3,6 +3,7 @@ import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { Author } from './components/sections/Author';
 import { Community } from './components/sections/Community';
+import { Facts } from './components/sections/Facts';
 import { Faq } from './components/sections/Faq';
 import { FinalCta } from './components/sections/FinalCta';
 import { Hero } from './components/sections/Hero';
@@ -24,6 +25,7 @@ export function App() {
       <Header offer={offer} />
       <main>
         <Hero offer={offer} />
+        <Facts />
         <Problems />
         <Pillars />
         <Simulator />

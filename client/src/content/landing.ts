@@ -14,6 +14,14 @@ export const heroPoints = [
   'Organizá tu búsqueda laboral con estrategia.',
 ];
 
+// Datos reales del ebook y del autor.
+export const facts = [
+  { value: '94', label: 'páginas' },
+  { value: '5', label: 'módulos' },
+  { value: '45 min', label: 'de encuentro grupal online' },
+  { value: '+10 años', label: 'de experiencia en RRHH' },
+];
+
 export const problems = [
   'Enviás CV y no recibís respuestas.',
   'No sabés cómo destacar tu experiencia.',
