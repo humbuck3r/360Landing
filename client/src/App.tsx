@@ -1,3 +1,4 @@
+import { BuyBar } from './components/layout/BuyBar';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { Author } from './components/sections/Author';
@@ -37,6 +38,7 @@ export function App() {
         <Terms />
       </main>
       <Footer />
+      <BuyBar offer={offer} />
     </>
   );
 }

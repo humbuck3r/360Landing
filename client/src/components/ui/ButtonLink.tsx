@@ -13,7 +13,7 @@ interface Props {
 export function ButtonLink({ href, children, variant = 'buy', block = false }: Props) {
   const classes = [styles.button, styles[variant], block && styles.block];
   return (
-    <a href={href} {...externalProps(href)} className={classes.filter(Boolean).join(' ')}>
+    <a href={href} {...externalProps(href)} data-buy={variant === 'buy' || undefined} className={classes.filter(Boolean).join(' ')}>
       {children}
     </a>
   );

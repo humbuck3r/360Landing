@@ -1,0 +1,12 @@
+.bar { position: fixed; inset: auto 0 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--card); transition: translate 0.2s, visibility 0.2s; }
+.hidden { visibility: hidden; translate: 0 100%; }
+.price { font: 700 1.125rem/1.5rem var(--heading); }
+.regular { color: var(--muted-foreground); font-size: 0.75rem; line-height: 1rem; }
+.button { flex-shrink: 0; padding: 0.75rem 1.25rem; border-radius: 10px; background: var(--buy); color: var(--white); font-size: 0.875rem; font-weight: 500; line-height: 1.25rem; letter-spacing: 0.025em; text-transform: uppercase; }
+
+@media (min-width: 48rem) {
+  .bar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar { transition: none; }
+}
