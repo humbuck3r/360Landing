@@ -1,3 +1,19 @@
-.content { text-align: center; }
+.content { display: grid; align-items: center; gap: 3rem; }
+.title { margin-top: 0.75rem; }
 .text { margin-top: 1.25rem; color: var(--muted-foreground); }
-.note { margin-top: 0.75rem; color: var(--primary-text); font-size: 0.875rem; font-weight: 500; line-height: 1.25rem; }
+.points { display: grid; gap: 1rem; margin-top: 1.75rem; }
+.points li { display: flex; align-items: center; gap: 1rem; }
+.pointIcon { display: grid; flex-shrink: 0; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 12px; background: oklch(28% 0.045 174); color: var(--primary-text); }
+.profile { position: relative; overflow: clip; padding: 2rem 1.5rem; border: 1px solid var(--border); border-radius: 22px; background: linear-gradient(160deg, oklch(37% 0.065 174), var(--card) 55%); text-align: center; }
+.ring { width: 8.5rem; margin: 0 auto; padding: 4px; border-radius: 50%; background: linear-gradient(45deg, var(--accent), var(--primary-text)); }
+.avatar { width: 100%; aspect-ratio: 1; border: 4px solid var(--card); border-radius: 50%; object-fit: cover; object-position: 50% 12%; }
+.handle { margin-top: 1.25rem; font: 700 1.125rem/1.75rem var(--heading); overflow-wrap: anywhere; }
+.by { color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
+
+@media (min-width: 48rem) {
+  .profile { padding: 3rem 2.5rem; }
+  .handle { font-size: 1.375rem; }
+}
+@media (min-width: 64rem) {
+  .content { grid-template-columns: 1.15fr 1fr; gap: 4.5rem; }
+}

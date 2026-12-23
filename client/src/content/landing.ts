@@ -87,6 +87,12 @@ export const purchaseItems = [
   'Acceso a comunidad de WhatsApp.',
 ];
 
+export const communityPoints: { icon: IconName; text: string }[] = [
+  { icon: 'chat', text: 'Compartí información del sector.' },
+  { icon: 'users', text: 'Intercambiá experiencias con otras personas.' },
+  { icon: 'compass', text: 'Conectá con quienes también se interesan en Oil & Gas.' },
+];
+
 export const purchaseSteps: { icon: IconName; title: string; text: string }[] = [
   { icon: 'lock', title: 'Pagás en Hotmart', text: 'Elegís el medio de pago y completás la compra de forma segura.' },
   { icon: 'mail', title: 'Recibís el acceso', text: 'Llega al correo que ingresaste al comprar, una vez confirmado el pago.' },
