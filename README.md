@@ -35,3 +35,11 @@ No usa base de datos: la landing no guarda datos y la compra se hace en Hotmart.
 ## Otros comandos
 
 `npm test`, `npm run typecheck`, `npm run build`.
+
+## Volver atrás
+
+La landing tiene su propio historial de git, con un guardado por cada cambio de diseño.
+
+- Ver la versión anterior a las mejoras: `git checkout version-anterior`
+- Volver a la versión con las mejoras: `git checkout main`
+- Lista de cambios: `git log --oneline`
