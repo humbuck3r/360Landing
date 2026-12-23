@@ -8,6 +8,8 @@
   --footer: oklch(10% 0 0);
   --white: oklch(100% 0 0);
   --primary: oklch(46% 0.08 172);
+  /* Verde para textos: el de los fondos no se lee sobre negro. */
+  --primary-text: oklch(68% 0.11 172);
   --primary-dark: oklch(37% 0.065 174);
   --accent: oklch(64% 0.16 48);
   --accent-dark: oklch(58% 0.155 46);

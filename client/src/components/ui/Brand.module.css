@@ -1,4 +1,4 @@
 .brand { display: flex; align-items: center; gap: 0.5rem; }
-.name { color: var(--primary); font: 700 1.25rem/1.75rem var(--heading); }
+.name { color: var(--primary-text); font: 700 1.25rem/1.75rem var(--heading); }
 .name span { color: var(--accent); }
 .onDark { color: var(--white); }
