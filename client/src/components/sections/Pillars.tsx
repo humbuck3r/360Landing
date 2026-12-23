@@ -5,7 +5,7 @@ import styles from './Pillars.module.css';
 
 export function Pillars() {
   return (
-    <Section>
+    <Section id="metodo">
       <Eyebrow>Los tres pilares del Método 360°</Eyebrow>
       <h2 className={styles.title}>Una metodología para gestionar tu empleabilidad.</h2>
       <div className={styles.cards}>

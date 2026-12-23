@@ -7,7 +7,7 @@ import styles from './Preview.module.css';
 
 export function Preview() {
   return (
-    <Section>
+    <Section id="ebook">
       <h2 className={styles.title}>Descubrí qué vas a encontrar dentro del Método 360°.</h2>
       <div className={styles.gallery} role="region" aria-label="Páginas de muestra del ebook" tabIndex={0}>
         {previews.map((page) => (

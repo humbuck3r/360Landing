@@ -1,0 +1,9 @@
+.menu { display: none; }
+
+@media (min-width: 64rem) {
+  .menu { display: flex; gap: 1.75rem; margin-left: auto; margin-right: 0.75rem; color: var(--muted-foreground); font-size: 0.875rem; font-weight: 500; }
+  .menu a { padding: 0.5rem 0; }
+}
+@media (hover: hover) {
+  .menu a:hover { color: var(--white); }
+}

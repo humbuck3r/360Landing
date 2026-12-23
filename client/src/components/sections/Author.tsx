@@ -5,7 +5,7 @@ import styles from './Author.module.css';
 
 export function Author() {
   return (
-    <Section tone="muted" className={styles.content}>
+    <Section id="autor" tone="muted" className={styles.content}>
       <img src={images.author} alt="Juan Pablo Ibarra" loading="lazy" className={styles.photo} />
       <div>
         <Eyebrow>Sobre el autor</Eyebrow>
