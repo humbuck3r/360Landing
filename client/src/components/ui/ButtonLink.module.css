@@ -8,7 +8,7 @@
 .button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
 .buy { background: var(--buy); }
 .outline { border: 1px solid rgb(255 255 255 / 40%); }
-.block { width: 100%; text-align: left; }
+.block { width: 100%; }
 
 @media (hover: hover) {
   .button:hover { box-shadow: 0 10px 24px -8px rgb(0 0 0 / 60%); translate: 0 -2px; }

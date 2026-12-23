@@ -87,6 +87,12 @@ export const purchaseItems = [
   'Acceso a comunidad de WhatsApp.',
 ];
 
+export const purchaseSteps: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'lock', title: 'Pagás en Hotmart', text: 'Elegís el medio de pago y completás la compra de forma segura.' },
+  { icon: 'mail', title: 'Recibís el acceso', text: 'Llega al correo que ingresaste al comprar, una vez confirmado el pago.' },
+  { icon: 'users', title: 'Te sumás al encuentro', text: 'Te avisamos la fecha y el horario del encuentro grupal online.' },
+];
+
 export const faq = [
   { question: '¿Necesito experiencia en Oil & Gas?', answer: 'No. Está pensado tanto para quienes quieren ingresar a la industria como para quienes ya trabajan en ella y buscan crecer o cambiar laboralmente.' },
   { question: '¿Cómo recibo el ebook?', answer: 'Una vez confirmado el pago, recibirás el acceso al material digital.' },

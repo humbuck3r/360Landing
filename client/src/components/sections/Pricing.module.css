@@ -1,21 +1,29 @@
-.card { max-width: 42rem; margin: 0 auto; padding: 1.75rem; border: 2px solid var(--primary); border-radius: 22px; background: var(--card); text-align: center; }
-.badge { display: block; width: fit-content; margin: 0 auto 1.5rem; padding: 0.375rem 1rem; border-radius: 8px; background: var(--buy); color: var(--white); font: 700 1.125rem/1.75rem var(--heading); }
+.card { display: grid; overflow: hidden; max-width: 62rem; margin: 0 auto; border: 2px solid var(--primary); border-radius: 22px; background: var(--card); }
+.info { padding: 1.75rem; }
 .lead { margin-top: 1rem; color: var(--muted-foreground); }
-.prices { margin-top: 2rem; }
-.regular { display: block; color: var(--muted-foreground); font-size: 1.125rem; line-height: 1.75rem; }
-.price { color: var(--primary-text); font: 700 clamp(1.75rem, 10vw, 3rem)/1 var(--heading); white-space: nowrap; }
-.savings { margin-top: 0.5rem; color: var(--accent); font-weight: 500; }
-.items { display: flex; flex-direction: column; gap: 0.75rem; max-width: 24rem; margin: 2rem auto 0; text-align: left; }
+.items { display: grid; gap: 0.75rem; margin-top: 1.75rem; }
 .items li { display: flex; align-items: center; gap: 0.75rem; }
-.items svg { flex-shrink: 0; color: var(--accent); }
-.small { margin-top: 0.5rem; color: var(--muted-foreground); font-size: 0.75rem; line-height: 1rem; }
+.items svg { flex-shrink: 0; color: var(--primary-text); }
+.buy { display: flex; flex-direction: column; justify-content: center; padding: 1.75rem; background: oklch(24% 0.035 174); text-align: center; }
+.badge { align-self: center; margin-bottom: 1.25rem; padding: 0.375rem 1rem; border-radius: 8px; background: var(--buy); color: var(--white); font: 700 1.125rem/1.75rem var(--heading); }
+.regular { display: block; color: var(--muted-foreground); font-size: 1.125rem; line-height: 1.75rem; }
+.price { font: 700 clamp(1.75rem, 10vw, 3rem)/1.1 var(--heading); white-space: nowrap; }
+.savings { margin-top: 0.5rem; color: var(--primary-text); font-weight: 500; }
+.small { margin-top: 0.75rem; color: var(--muted-foreground); font-size: 0.75rem; line-height: 1rem; }
 .small a { text-decoration: underline; }
-.secure { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
-.secure svg { flex-shrink: 0; }
+.stepsTitle { margin-top: 3.5rem; font-size: 1.25rem; line-height: 1.75rem; text-align: center; }
+.steps { display: grid; gap: 1.5rem; max-width: 62rem; margin: 1.5rem auto 0; }
+.steps li { display: flex; gap: 1rem; }
+.stepIcon { display: grid; flex-shrink: 0; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: oklch(28% 0.045 174); color: var(--primary-text); }
+.stepName { font: 600 1rem/1.5rem var(--heading); }
+.stepText { margin-top: 0.25rem; color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
 
 @media (min-width: 48rem) {
-  .card { padding: 3rem; }
-  .price { font-size: 3.75rem; }
+  .card { grid-template-columns: 1.15fr 1fr; }
+  .info { padding: 3rem; }
+  .info h2 { font-size: 2.25rem; }
+  .buy { padding: 2.5rem; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 }
 @media (hover: hover) {
   .small a:hover { color: var(--accent); }
