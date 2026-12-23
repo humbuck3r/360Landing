@@ -1,5 +1,5 @@
 .title { max-width: 48rem; }
-/* En el celular es un carrusel que llega hasta los bordes de la pantalla. */
+/* En el celular y la tablet es un carrusel que llega hasta los bordes de la pantalla. */
 .gallery { display: flex; gap: 1rem; margin: 2rem -1.25rem 0; padding: 0 1.25rem 0.75rem; overflow-x: auto; scroll-padding: 0 1.25rem; scroll-snap-type: x mandatory; scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
 .gallery:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
 .page { flex: 0 0 78%; scroll-snap-align: start; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
@@ -10,13 +10,11 @@
 .page figcaption { padding: 0.75rem 1rem; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
 
 @media (min-width: 40rem) {
-  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 3rem 0 0; padding: 0; overflow: visible; }
-  .page:first-child { grid-column: span 2; }
-  .page:first-child img { aspect-ratio: 745 / 1053; }
+  .page { flex-basis: 38%; }
 }
 @media (min-width: 64rem) {
-  .gallery { grid-template-columns: 2fr 1fr 1fr 1fr; }
-  .page:first-child { grid-column: span 1; grid-row: span 2; }
+  .gallery { display: grid; grid-template-columns: 2.4fr 1fr 1fr 1fr; gap: 1.25rem; margin: 3rem 0 0; padding: 0; overflow: visible; }
+  .page:first-child { grid-row: span 2; }
   .page:first-child .open { height: calc(100% - 2.75rem); }
   .page:first-child img { height: 100%; aspect-ratio: auto; }
 }
