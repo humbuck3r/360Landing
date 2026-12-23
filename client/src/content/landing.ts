@@ -4,6 +4,7 @@ import type { IconName } from '../components/ui/Icon';
 export const images = {
   hero: '/images/hero.jpg',
   cover: '/images/tapa.jpg',
+  index: '/images/indice.jpg',
   author: '/images/autor.jpg',
   simulator: '/images/hero.jpg',
 };
@@ -46,11 +47,12 @@ export const simulatorPoints = [
 // Resultado de muestra que se dibuja en la sección del simulador.
 export const simulatorExample = { score: 72, levels: ['Base', 'Profesional', 'Premium'], level: 'Profesional' };
 
-export const includes: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'file', title: 'Ebook digital', text: 'Más de 90 páginas con contenidos, recomendaciones y herramientas para gestionar tu empleabilidad.' },
-  { icon: 'pen', title: 'Ejercicios prácticos', text: 'Actividades para trabajar tu CV, LinkedIn, presentación profesional y estrategia de búsqueda.' },
-  { icon: 'video', title: 'Encuentro grupal', text: 'Un encuentro grupal online único de 45 minutos, donde vamos a despejar dudas sobre el material, explicar cómo ejecutar cada módulo y anticipar los errores o dificultades más frecuentes que pueden aparecer durante el proceso, para que sepas cómo superarlos.' },
-  { icon: 'chat', title: 'Comunidad WhatsApp', text: 'Acceso gratuito a la comunidad Empleabilidad 360° para compartir información, experiencias y conectar.' },
+// layout: 'ebook' es la tarjeta grande con las páginas; 'wide' ocupa dos columnas.
+export const includes: { layout: 'ebook' | 'normal' | 'wide'; icon: IconName; title: string; text: string }[] = [
+  { layout: 'ebook', icon: 'file', title: 'Ebook digital', text: 'Más de 90 páginas con contenidos, recomendaciones y herramientas para gestionar tu empleabilidad.' },
+  { layout: 'normal', icon: 'pen', title: 'Ejercicios prácticos', text: 'Actividades para trabajar tu CV, LinkedIn, presentación profesional y estrategia de búsqueda.' },
+  { layout: 'normal', icon: 'chat', title: 'Comunidad WhatsApp', text: 'Acceso gratuito a la comunidad Empleabilidad 360° para compartir información, experiencias y conectar.' },
+  { layout: 'wide', icon: 'video', title: 'Encuentro grupal', text: 'Un encuentro grupal online único de 45 minutos, donde vamos a despejar dudas sobre el material, explicar cómo ejecutar cada módulo y anticipar los errores o dificultades más frecuentes que pueden aparecer durante el proceso, para que sepas cómo superarlos.' },
 ];
 
 // La primera es la tapa: se muestra más grande que el resto.
