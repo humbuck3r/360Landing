@@ -3,6 +3,9 @@
 .gallery { display: flex; gap: 1rem; margin: 2rem -1.25rem 0; padding: 0 1.25rem 0.75rem; overflow-x: auto; scroll-padding: 0 1.25rem; scroll-snap-type: x mandatory; scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
 .gallery:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
 .page { flex: 0 0 78%; scroll-snap-align: start; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
+.open { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--white); cursor: zoom-in; }
+.open:focus-visible { outline: 2px solid var(--white); outline-offset: -4px; border-radius: 18px; }
+.zoom { position: absolute; right: 0.75rem; bottom: 0.75rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgb(0 0 0 / 70%); }
 .page img { width: 100%; aspect-ratio: 579 / 819; object-fit: cover; object-position: top; }
 .page figcaption { padding: 0.75rem 1rem; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
 
@@ -14,5 +17,6 @@
 @media (min-width: 64rem) {
   .gallery { grid-template-columns: 2fr 1fr 1fr; }
   .page:first-child { grid-column: span 1; grid-row: span 2; }
-  .page:first-child img { height: calc(100% - 2.75rem); aspect-ratio: auto; }
+  .page:first-child .open { height: calc(100% - 2.75rem); }
+  .page:first-child img { height: 100%; aspect-ratio: auto; }
 }
