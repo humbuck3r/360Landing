@@ -3,7 +3,7 @@
 .card { padding: 2rem; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
 .number { color: var(--primary-text); font: 700 3.75rem/1 var(--heading); }
 .line { width: 2.5rem; height: 0.25rem; margin: 1.25rem 0; border-radius: 4px; background: var(--accent); }
-.card h3 { font-size: 1.125rem; line-height: 1.75rem; text-transform: uppercase; }
+.card h3 { font-size: 1.125rem; line-height: 1.75rem; }
 .text { margin-top: 0.75rem; color: var(--muted-foreground); }
 
 @media (min-width: 48rem) {

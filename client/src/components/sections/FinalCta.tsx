@@ -16,8 +16,8 @@ export function FinalCta({ offer }: { offer: Offer | null }) {
       {offer && (
         <div className={styles.offer}>
           {discount && <span className={styles.badge}>{discount}</span>}
-          {discount && <s className={styles.regular}>ANTES: {formatPrice(offer, offer.regularPrice)}</s>}
-          <span className={styles.price}>{discount && 'AHORA: '}{formatPrice(offer, offer.price)}</span>
+          {discount && <s className={styles.regular}>Antes: {formatPrice(offer, offer.regularPrice)}</s>}
+          <span className={styles.price}>{discount && 'Ahora: '}{formatPrice(offer, offer.price)}</span>
         </div>
       )}
       <ButtonLink href={links.checkout}>
