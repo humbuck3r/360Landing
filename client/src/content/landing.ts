@@ -41,6 +41,35 @@ export const pillars: { icon: IconName; title: string; text: string }[] = [
   { icon: 'compass', title: 'Cómo te movés.', text: 'Organizá tu búsqueda, identificá empresas, desarrollá contactos y preparate para entrevistas.' },
 ];
 
+// Temas y resultado de cada módulo, tal como figuran en el ebook. Son los títulos, sin el contenido.
+export const modules = [
+  {
+    name: 'Qué hacés', image: '/images/modulo-01.jpg', text: 'Tu base profesional: qué sabés hacer y a qué puesto apuntás.',
+    topics: ['Experiencia bien definida', 'Formación que realmente suma', 'Posicionamiento', 'Mapa de la industria y puestos', 'Cómo entrar desde otro rubro', 'Documentación y requisitos'],
+    result: 'tu frase de posicionamiento y tres experiencias reescritas.',
+  },
+  {
+    name: 'Cómo lo mostrás', image: '/images/modulo-02.jpg', text: 'Tu perfil: CV, LinkedIn y entrevistas que comunican tu valor.',
+    topics: ['CV estratégico, no genérico', 'CV antes y después', 'Palabras clave y filtros ATS', 'LinkedIn en 10 puntos', 'Tu presentación en entrevistas', 'Preguntas frecuentes'],
+    result: 'tu CV en PDF, tu LinkedIn alineado y tu presentación practicada.',
+  },
+  {
+    name: 'Cómo conseguir trabajo', image: '/images/modulo-03.jpg', text: 'Tu estrategia: canales, contactos y seguimiento.',
+    topics: ['Cómo funciona el mercado', 'Canales reales de búsqueda', 'Contacto estratégico', 'Seguimiento de postulaciones', 'Plantillas de mensajes', 'Diagnóstico de tu búsqueda'],
+    result: 'una rutina diaria de postulaciones y contactos en marcha.',
+  },
+  {
+    name: 'Cómo destacar', image: '/images/modulo-04.jpg', text: 'Pasar procesos reales y sostener el trabajo.',
+    topics: ['Entrevistas en Oil & Gas', 'Cómo hablar de seguridad', 'Psicotécnicos', 'Preocupacionales', 'Adaptación a campo y diagrama', 'Tus primeros 30 días'],
+    result: 'respuestas preparadas y tu documentación lista.',
+  },
+  {
+    name: 'Cómo crecer', image: '/images/modulo-05.jpg', text: 'Dejar de ser uno más y construir una carrera.',
+    topics: ['De operario a perfil calificado', 'Formación estratégica', 'Visibilidad interna', 'Relación con supervisores', 'Rutas de crecimiento', 'Cómo pedir un ascenso'],
+    result: 'tu plan de crecimiento personal.',
+  },
+];
+
 export const simulatorPoints = [
   'Un puntaje de 0 a 100 y tu nivel: Base, Profesional o Premium.',
   'Tus fortalezas y los puntos donde te conviene enfocarte.',

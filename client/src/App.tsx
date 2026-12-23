@@ -8,6 +8,7 @@ import { Faq } from './components/sections/Faq';
 import { FinalCta } from './components/sections/FinalCta';
 import { Hero } from './components/sections/Hero';
 import { Includes } from './components/sections/Includes';
+import { Modules } from './components/sections/Modules';
 import { Pillars } from './components/sections/Pillars';
 import { Preview } from './components/sections/Preview';
 import { Pricing } from './components/sections/Pricing';
@@ -32,6 +33,7 @@ export function App() {
         <Problems />
         <TopicsStrip />
         <Pillars />
+        <Modules />
         <Simulator />
         <Includes />
         <Preview />
