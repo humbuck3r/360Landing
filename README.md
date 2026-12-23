@@ -17,7 +17,7 @@ Abrir http://localhost:5175. En una PC nueva, copiar antes `client/.env.example`
 | Qué | Dónde |
 | --- | --- |
 | Precio y precio anterior (el % OFF y el ahorro se calculan solos) | `server/.env` |
-| Links de Hotmart e Instagram, y direcciones del simulador y de la landing del ebook | `client/.env` |
+| Links de Hotmart, Instagram y WhatsApp, y direcciones del simulador y de la landing del ebook | `client/.env` |
 | Listas, preguntas frecuentes, términos e imágenes | `client/src/content/landing.ts` |
 | Títulos y párrafos de cada sección | `client/src/components/sections/` |
 | Título y descripción para Google y redes (dice "20% OFF" fijo) | `client/index.html` |
@@ -40,6 +40,7 @@ No usa base de datos: la landing no guarda datos y la compra se hace en Hotmart.
 
 La landing tiene su propio historial de git, con un guardado por cada cambio de diseño.
 
-- Ver la versión anterior a las mejoras: `git checkout version-anterior`
-- Volver a la versión con las mejoras: `git checkout main`
+- `git checkout version-anterior`: copia del prototipo, antes de las mejoras.
+- `git checkout version-2`: primera ronda de mejoras.
+- `git checkout main`: la última versión.
 - Lista de cambios: `git log --oneline`

@@ -13,12 +13,12 @@ interface Props {
 export function Lightbox({ pages, index, onChange }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const page = pages[index];
+  // close() devuelve el foco a la página que se tocó; recién después se desmonta (onClose).
+  const close = () => dialog.current?.close();
   const move = (step: number) => onChange((index + step + pages.length) % pages.length);
 
   useEffect(() => {
-    const element = dialog.current;
-    element?.showModal();
-    return () => element?.close();
+    dialog.current?.showModal();
   }, []);
 
   return (
@@ -26,13 +26,13 @@ export function Lightbox({ pages, index, onChange }: Props) {
       ref={dialog}
       className={styles.dialog}
       aria-label="Páginas del ebook"
-      onCancel={() => onChange(null)}
+      onClose={() => onChange(null)}
       onKeyDown={(event) => {
         if (event.key === 'ArrowLeft') move(-1);
         if (event.key === 'ArrowRight') move(1);
       }}
     >
-      <div className={styles.stage} onClick={(event) => event.target === event.currentTarget && onChange(null)}>
+      <div className={styles.stage} onClick={(event) => event.target === event.currentTarget && close()}>
         <img src={page.src} alt={page.alt} />
         <div className={styles.controls}>
           <button type="button" className={styles.button} onClick={() => move(-1)} aria-label="Página anterior"><Icon name="left" size={20} /></button>
@@ -40,7 +40,7 @@ export function Lightbox({ pages, index, onChange }: Props) {
           <button type="button" className={styles.button} onClick={() => move(1)} aria-label="Página siguiente"><Icon name="right" size={20} /></button>
         </div>
       </div>
-      <button type="button" className={`${styles.button} ${styles.close}`} onClick={() => onChange(null)} aria-label="Cerrar"><Icon name="close" size={20} /></button>
+      <button type="button" className={`${styles.button} ${styles.close}`} onClick={close} aria-label="Cerrar"><Icon name="close" size={20} /></button>
     </dialog>
   );
 }
