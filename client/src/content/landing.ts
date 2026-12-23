@@ -31,10 +31,10 @@ export const problems = [
   },
 ];
 
-export const pillars = [
-  { title: 'Lo que sabés hacer.', text: 'Identificá tus fortalezas, competencias y experiencia. Trabajá tu CV y aprendé a comunicar lo que podés aportar.' },
-  { title: 'Cómo lo mostrás.', text: 'Mejorá tu presentación profesional, optimizá LinkedIn y comunicá tu propuesta de valor.' },
-  { title: 'Cómo te movés.', text: 'Organizá tu búsqueda, identificá empresas, desarrollá contactos y preparate para entrevistas.' },
+export const pillars: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'user', title: 'Lo que sabés hacer.', text: 'Identificá tus fortalezas, competencias y experiencia. Trabajá tu CV y aprendé a comunicar lo que podés aportar.' },
+  { icon: 'eye', title: 'Cómo lo mostrás.', text: 'Mejorá tu presentación profesional, optimizá LinkedIn y comunicá tu propuesta de valor.' },
+  { icon: 'compass', title: 'Cómo te movés.', text: 'Organizá tu búsqueda, identificá empresas, desarrollá contactos y preparate para entrevistas.' },
 ];
 
 export const simulatorPoints = [

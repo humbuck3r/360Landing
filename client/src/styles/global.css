@@ -26,7 +26,7 @@ h1, h2, h3 { font-family: var(--heading); letter-spacing: -0.02em; }
 h2 { font-size: 1.75rem; text-wrap: balance; font-weight: 700; line-height: 1.25; }
 h3 { font-size: inherit; font-weight: 600; }
 a { color: inherit; text-decoration: inherit; }
-ul { list-style: none; }
+ul, ol { list-style: none; }
 img, svg { display: block; vertical-align: middle; }
 img { max-width: 100%; height: auto; }
 

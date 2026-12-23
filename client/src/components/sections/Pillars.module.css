@@ -1,11 +1,17 @@
 .title { max-width: 48rem; margin-top: 0.75rem; }
-.cards { display: grid; gap: 1.5rem; margin-top: 3rem; }
-.card { padding: 2rem; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
-.number { color: var(--primary-text); font: 700 3.75rem/1 var(--heading); }
-.line { width: 2.5rem; height: 0.25rem; margin: 1.25rem 0; border-radius: 4px; background: var(--accent); }
-.card h3 { font-size: 1.125rem; line-height: 1.75rem; }
-.text { margin-top: 0.75rem; color: var(--muted-foreground); }
+.steps { display: grid; margin-top: 3rem; }
+.step { position: relative; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1.25rem; padding-bottom: 2.5rem; }
+.step:last-child { padding-bottom: 0; }
+/* Línea que une un pilar con el siguiente. */
+.step:not(:last-child)::before { position: absolute; top: 3.5rem; bottom: 0; left: 1.75rem; border-left: 2px dashed var(--border); content: ''; }
+.icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 1px solid var(--primary); border-radius: 50%; background: oklch(28% 0.045 174); color: var(--primary-text); }
+.number { color: var(--accent); font: 700 0.875rem/1.25rem var(--heading); }
+.step h3 { margin-top: 0.25rem; font-size: 1.25rem; line-height: 1.75rem; }
+.text { margin-top: 0.5rem; color: var(--muted-foreground); }
 
 @media (min-width: 48rem) {
-  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .step { grid-template-columns: minmax(0, 1fr); align-content: start; padding-bottom: 0; }
+  .step:not(:last-child)::before { top: 1.75rem; right: -2rem; bottom: auto; left: 4rem; border-top: 2px dashed var(--border); border-left: 0; }
+  .step h3 { font-size: 1.5rem; line-height: 2rem; }
 }
