@@ -16,7 +16,6 @@ export const links = {
   diagnosisWhatsapp: `https://wa.me/${whatsapp}?text=${encodeURIComponent('Hola, quiero agendar mi diagnóstico sin costo.')}`,
   // Vacío = no se muestra.
   calendly: env.VITE_CALENDLY_URL || '',
-  video: env.VITE_VIDEO_URL || '',
   linkedin: env.VITE_LINKEDIN_URL || '',
   // Otras webs del proyecto. Vacío = no se muestra el enlace.
   simulator: env.VITE_SIMULATOR_URL || '',

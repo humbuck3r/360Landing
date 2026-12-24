@@ -2,10 +2,13 @@
 export const images = {
   logo: '/images/logo.png',
   hero: '/images/hero.jpg',
+  /** Portada del video de presentación. */
   video: '/images/video.jpg',
   author: '/images/autor.jpg',
   simulator: '/images/hero.jpg',
 };
+
+export const introVideo = '/videos/presentacion.mp4';
 
 // Datos de confianza de la portada. "78 en 2026" es un dato del cliente: actualizar número y año juntos.
 export const trust: { before?: string; value?: string; text?: string }[] = [

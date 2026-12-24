@@ -1,13 +1,13 @@
-import { images, trust } from '../../content/landing';
+import { images, introVideo, trust } from '../../content/landing';
 import { links } from '../../lib/config';
-import { externalProps } from '../../lib/links';
 import { ButtonLink } from '../ui/ButtonLink';
 import { Eyebrow } from '../ui/Eyebrow';
+import { VideoPlayer } from '../ui/VideoPlayer';
 import styles from './Hero.module.css';
 
 export function Hero() {
   return (
-    <section className={`${styles.hero} ${links.video ? styles.withVideo : ''}`}>
+    <section className={styles.hero}>
       <img src={images.hero} alt="" width={1280} height={1600} className={styles.image} />
       <div className={styles.shade} />
       <div className={styles.inner}>
@@ -24,12 +24,10 @@ export function Hero() {
             )}
           </div>
         </div>
-        {links.video && (
-          <a href={links.video} {...externalProps(links.video)} className={styles.video}>
-            <img src={images.video} alt="Fui reclutador en Oil & Gas: por esto no te llaman. Mirá el video" width={290} height={514} />
-            <span>Mirá en 40 segundos cómo trabajamos</span>
-          </a>
-        )}
+        <div className={styles.video}>
+          <VideoPlayer src={introVideo} poster={images.video} label="Fui reclutador en Oil & Gas: por esto no te llaman" />
+          <p>Mirá en 40 segundos cómo trabajamos</p>
+        </div>
       </div>
       <ul className={styles.trust}>
         {trust.map((item) => <li key={item.value ?? item.text}>{item.before} {item.value && <strong>{item.value}</strong>} {item.text}</li>)}

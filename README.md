@@ -47,7 +47,6 @@ Los archivos `.env` no se suben al repositorio. Después de cambiar uno, hay que
 | `VITE_API_URL` | Dirección de la API |
 | `VITE_INSTAGRAM_URL`, `VITE_LINKEDIN_URL` | Redes del pie. Vacío = no se muestra |
 | `VITE_CALENDLY_URL` | Agenda del diagnóstico. Vacío = se coordina por WhatsApp |
-| `VITE_VIDEO_URL` | Video de la portada. Vacío = la portada va sin video |
 | `VITE_WHATSAPP_NUMBER` | WhatsApp de contacto, con código de país y sin espacios. Vacío = no se muestra |
 | `VITE_SIMULATOR_URL` | Dirección del simulador. Vacío = no se muestran sus enlaces |
 | `VITE_EBOOK_URL` | Dirección de la landing del ebook. Vacío = no se muestran sus enlaces |
@@ -72,7 +71,7 @@ Los archivos `.env` no se suben al repositorio. Después de cambiar uno, hay que
 | Títulos y párrafos de cada sección | `client/src/components/sections/` |
 | Título y descripción para Google y redes | `client/index.html` |
 | Colores y tipografías | `client/src/styles/global.css` |
-| Imágenes | `client/public/images/` |
+| Imágenes y video de portada | `client/public/images/` y `client/public/videos/` |
 
 ## API
 
@@ -102,6 +101,7 @@ Hay un commit por cada cambio de diseño (`git log --oneline`) y una etiqueta po
 | `version-6` | Casos de éxito |
 | `version-7` | Última versión centrada en el ebook, con WhatsApp |
 | `version-8` | Nuevo enfoque: programas y diagnóstico |
+| `version-9` | Video en la portada |
 
 ## Contenido protegido
 
