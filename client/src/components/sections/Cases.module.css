@@ -1,25 +1,25 @@
-.title { max-width: 48rem; margin-top: 0.75rem; }
+.title { max-width: 44rem; margin-top: 0.5rem; }
 .cards { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
-.card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
-.person { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; }
-.photo { flex-shrink: 0; width: 5.5rem; height: 5.5rem; border: 3px solid var(--accent); border-radius: 50%; object-fit: cover; }
-.name { font-size: 1.125rem; line-height: 1.5rem; }
-.role { margin-top: 0.25rem; color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
-.label { margin-bottom: 0.25rem; font-size: 0.875rem; font-weight: 700; line-height: 1.25rem; }
-.before { padding: 0 1.5rem 1.5rem; color: var(--muted-foreground); }
+.card { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; border-radius: 20px; background: #e9f3ef; }
+.person { display: flex; align-items: center; gap: 1.25rem; }
+.photo { flex-shrink: 0; width: 5.5rem; height: 5.5rem; border-radius: 20px; object-fit: cover; }
+.name { font-size: 1.25rem; font-weight: 700; line-height: 1.75rem; }
+.role { color: var(--muted-foreground); }
+.label { font-weight: 700; }
+.before { color: var(--muted-foreground); }
 .before .label { color: var(--accent); }
-/* Ocupa el alto que sobra para que las tarjetas terminen parejas. */
-.after { flex: 1; padding: 1.25rem 1.5rem 1.5rem; background: #e4f1ec; }
+.after { padding-top: 1.25rem; border-top: 1px solid rgb(31 111 91 / 25%); }
 .after .label { color: var(--primary-text); }
-.note { margin-top: 1.5rem; color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
+.note { margin-top: 1.5rem; color: var(--muted-foreground); }
 
 @media (min-width: 64rem) {
-  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* Mismo alto para el "Antes" de las tres tarjetas, así los "Después" arrancan alineados. */
-  .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .card { transition: translate 0.3s, border-color 0.3s; }
-  .card:hover { border-color: var(--primary-text); translate: 0 -6px; }
+  .cards { grid-template-columns: 6fr 5fr; margin-top: 3.5rem; }
+  .card { padding: 2rem; }
+  /* El primer caso es el más completo: va grande, al lado de los otros dos. */
+  .card:first-child { grid-row: span 2; gap: 2rem; padding: 3rem; background: var(--primary); color: var(--white); }
+  .card:first-child .photo { width: 13rem; height: 13rem; }
+  .card:first-child .name { font-size: 1.75rem; line-height: 2.25rem; }
+  .card:first-child .before { font-size: 1.25rem; line-height: 1.875rem; }
+  .card:first-child :is(.role, .before, .label) { color: var(--white); }
+  .card:first-child .after { margin-top: auto; padding-top: 2rem; border-color: rgb(255 255 255 / 30%); font-size: 1.375rem; line-height: 2rem; }
 }

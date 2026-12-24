@@ -1,14 +1,17 @@
-.title { margin-top: 0.5rem; }
-.cards { display: grid; gap: 1rem; margin-top: 2rem; }
-.card { display: flex; gap: 1rem; padding: 1.5rem; border-radius: 14px; background: var(--card); }
-.number { color: var(--primary-text); font: 800 1.75rem/2rem var(--heading); }
-.card h3 { font-size: 1.125rem; line-height: 1.75rem; }
-.text { margin-top: 0.25rem; color: var(--muted-foreground); }
+.title { max-width: 40rem; margin-top: 0.5rem; }
+.steps { display: grid; margin-top: 2.5rem; }
+.step { display: grid; grid-template-columns: 4rem 1fr; gap: 1.25rem; padding-bottom: 2rem; }
+.step:last-child { padding-bottom: 0; }
+/* El número y la línea que lo une con el pilar siguiente. */
+.number { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; color: var(--primary-text); font: 800 2.75rem/1 var(--heading); letter-spacing: -0.04em; }
+.step:not(:last-child) .number::after { flex: 1; width: 2px; background: var(--primary-text); opacity: 0.35; content: ''; }
+.name { font-size: 1.375rem; font-weight: 700; line-height: 1.875rem; }
+.text { margin-top: 0.5rem; color: var(--muted-foreground); font-size: 1.125rem; line-height: 1.75rem; }
 
 @media (min-width: 64rem) {
-  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .card { transition: translate 0.3s, box-shadow 0.3s; }
-  .card:hover { box-shadow: 0 16px 32px -16px rgb(0 0 0 / 25%); translate: 0 -4px; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 4rem; }
+  .step { grid-template-columns: 1fr; align-content: start; gap: 1.5rem; padding: 0 2.5rem 0 0; }
+  .number { flex-direction: row; gap: 1.5rem; margin-right: -1rem; font-size: 5rem; }
+  .step:not(:last-child) .number::after { flex: 1; width: auto; height: 2px; }
+  .name { font-size: 1.5rem; line-height: 2rem; }
 }

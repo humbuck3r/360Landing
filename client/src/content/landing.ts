@@ -11,12 +11,12 @@ export const images = {
 export const introVideo = '/videos/presentacion.mp4';
 
 // Datos de confianza de la portada. "78 en 2026" es un dato del cliente: actualizar número y año juntos.
-export const trust: { before?: string; value?: string; text?: string }[] = [
+export const trust = [
   { value: '+10 años', text: 'en Recursos Humanos' },
   { value: '8 años', text: 'en Oil & Gas' },
-  { before: 'Lideré selección en', value: 'Techint y PECOM' },
+  { value: 'Techint y PECOM', text: 'donde lideré selección' },
   { value: '78 personas', text: 'acompañadas en 2026' },
-  { text: '100% online · No vendemos puestos' },
+  { value: '100% online', text: 'No vendemos puestos' },
 ];
 
 export const problems = [

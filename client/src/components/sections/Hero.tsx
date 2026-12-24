@@ -30,7 +30,7 @@ export function Hero() {
         </div>
       </div>
       <ul className={styles.trust}>
-        {trust.map((item) => <li key={item.value ?? item.text}>{item.before} {item.value && <strong>{item.value}</strong>} {item.text}</li>)}
+        {trust.map((item) => <li key={item.value}><strong>{item.value}</strong>{item.text}</li>)}
       </ul>
     </section>
   );

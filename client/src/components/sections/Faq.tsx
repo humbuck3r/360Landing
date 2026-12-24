@@ -7,14 +7,16 @@ import styles from './Faq.module.css';
 
 export function Faq() {
   return (
-    <Section id="preguntas" width="narrow">
+    <Section id="preguntas" className={styles.content}>
       <h2 className={styles.title}>Preguntas frecuentes</h2>
-      {faq.map((item) => (
-        <details key={item.question} className={styles.item}>
-          <summary>{item.question}<Icon name="chevron" /></summary>
-          <p className={styles.answer}>{item.answer}</p>
-        </details>
-      ))}
+      <div className={styles.list}>
+        {faq.map((item, index) => (
+          <details key={item.question} open={index === 0} className={styles.item}>
+            <summary>{item.question}<Icon name="chevron" size={20} /></summary>
+            <p className={styles.answer}>{item.answer}</p>
+          </details>
+        ))}
+      </div>
       {links.whatsapp && (
         <div className={styles.contact}>
           <p>¿Te quedó otra duda?</p>

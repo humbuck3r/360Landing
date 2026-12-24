@@ -1,9 +1,23 @@
-.title { margin-bottom: 2.5rem; }
+.content { display: grid; gap: 1.5rem; }
 .item { border-bottom: 1px solid var(--border); }
-.item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; font: 600 1rem/1.5rem var(--heading); cursor: pointer; }
+.item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; font: 600 1.125rem/1.5rem var(--heading); cursor: pointer; }
 .item summary::-webkit-details-marker { display: none; }
-.item summary svg { flex-shrink: 0; color: var(--muted-foreground); transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1); }
-.item[open] summary svg { transform: rotate(180deg); }
-.answer { padding-bottom: 1rem; color: var(--muted-foreground);  }
-.contact { margin-top: 2rem; text-align: center; }
-.contact a { margin-top: 1rem; }
+.item summary svg { flex-shrink: 0; color: var(--accent); transition: rotate 0.2s; }
+.item[open] summary svg { rotate: 180deg; }
+.answer { max-width: 40rem; padding-bottom: 1.5rem; color: var(--muted-foreground); font-size: 1.0625rem; line-height: 1.75rem; }
+.contact p { font-weight: 700; }
+.contact a { margin-top: 0.75rem; }
+
+/* El título y el contacto quedan a la izquierda; las preguntas, a la derecha. */
+@media (min-width: 64rem) {
+  .content { grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; gap: 2rem 4rem; }
+  .list { grid-area: 1 / 2 / span 2; margin-top: -1.25rem; }
+}
+/* La respuesta se despliega de a poco, donde el navegador lo soporta. */
+@supports selector(::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .item { interpolate-size: allow-keywords; }
+    .item::details-content { overflow: clip; height: 0; transition: height 0.25s, content-visibility 0.25s allow-discrete; }
+    .item[open]::details-content { height: auto; }
+  }
+}

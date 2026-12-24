@@ -8,12 +8,12 @@ export function Pillars() {
     <Section id="metodo" tone="soft">
       <Eyebrow>El Método 360°</Eyebrow>
       <h2 className={styles.title}>Tres pilares para volverte empleable</h2>
-      <ol className={styles.cards} data-reveal="wait">
+      <ol className={styles.steps} data-reveal="wait">
         {pillars.map((pillar, index) => (
-          <li key={pillar.title} className={styles.card}>
+          <li key={pillar.title} className={styles.step}>
             <span className={styles.number}>0{index + 1}</span>
             <div>
-              <h3>{pillar.title}</h3>
+              <h3 className={styles.name}>{pillar.title}</h3>
               <p className={styles.text}>{pillar.text}</p>
             </div>
           </li>

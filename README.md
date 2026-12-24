@@ -102,6 +102,7 @@ Hay un commit por cada cambio de diseño (`git log --oneline`) y una etiqueta po
 | `version-7` | Última versión centrada en el ebook, con WhatsApp |
 | `version-8` | Nuevo enfoque: programas y diagnóstico |
 | `version-9` | Video en la portada |
+| `version-10` | Rediseño visual: portada, casillas, casos, programas y diagnóstico |
 
 ## Contenido protegido
 

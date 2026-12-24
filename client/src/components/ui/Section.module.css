@@ -1,4 +1,4 @@
-.section { padding: 3.5rem 1.25rem; background: var(--background); color: var(--foreground); }
+.section { padding: 4rem 1.25rem; background: var(--background); color: var(--foreground); }
 .light, .soft { --foreground: #2e2e2e; --card: #fff; --muted-foreground: #5b6361; --border: #dfe5e3; --primary-text: #1f6f5b; --accent: #a9541b; }
 .light { --background: #fff; }
 .soft { --background: #f3f6f5; }
@@ -8,5 +8,5 @@
 .narrow { max-width: 48rem; }
 
 @media (min-width: 48rem) {
-  .section { padding-block: 5rem; }
+  .section { padding-block: 7rem; }
 }
