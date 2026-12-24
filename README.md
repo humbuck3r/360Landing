@@ -103,6 +103,7 @@ Hay un commit por cada cambio de diseño (`git log --oneline`) y una etiqueta po
 | `version-8` | Nuevo enfoque: programas y diagnóstico |
 | `version-9` | Video en la portada |
 | `version-10` | Rediseño visual: portada, casillas, casos, programas y diagnóstico |
+| `version-11` | Agenda de Calendly en el diagnóstico |
 
 ## Contenido protegido
 

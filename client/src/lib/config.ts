@@ -14,8 +14,9 @@ export const phone = whatsapp.replace(/^54(9)(\d{3})(\d{3})(\d{4})$/, '+54 $1 $2
 export const links = {
   instagram: env.VITE_INSTAGRAM_URL || '',
   whatsapp: whatsappLink('Hola, vengo de la web de Empleabilidad 360° y tengo una consulta.'),
+  /** Agenda para incrustar, sin la presentación del evento, que ya está contada en la landing. */
+  calendly: env.VITE_CALENDLY_URL && `${env.VITE_CALENDLY_URL}?hide_event_type_details=1&embed_type=Inline&embed_domain=${location.hostname}`,
   // Vacío = no se muestra.
-  calendly: env.VITE_CALENDLY_URL || '',
   linkedin: env.VITE_LINKEDIN_URL || '',
   // Otras webs del proyecto. Vacío = no se muestra el enlace.
   simulator: env.VITE_SIMULATOR_URL || '',
