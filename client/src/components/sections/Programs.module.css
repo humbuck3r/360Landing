@@ -1,0 +1,29 @@
+.title { margin-top: 0.5rem; }
+.cards { display: grid; gap: 1.25rem; margin-top: 2rem; }
+.card { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+.featured { border: 2px solid var(--primary-text); box-shadow: 0 16px 32px -16px rgb(0 0 0 / 25%); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 1.75rem; }
+.badge { flex-shrink: 0; padding: 0.25rem 0.75rem; border-radius: 999px; background: var(--buy); color: var(--white); font-size: 0.8125rem; font-weight: 700; line-height: 1.25rem; }
+.name { margin-top: 0.5rem; font-size: 1.375rem; line-height: 2rem; }
+.price { margin-top: 0.5rem; font: 800 1.75rem/2.25rem var(--heading); }
+.price span { color: var(--muted-foreground); font: 400 1rem/1.5rem var(--body); white-space: nowrap; }
+.summary { margin-top: 0.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); color: var(--muted-foreground); }
+.includes { margin-bottom: 1.5rem; }
+.includes summary { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; margin-top: 0.25rem; color: var(--primary-text); font-weight: 700; cursor: pointer; }
+.includes summary::-webkit-details-marker { display: none; }
+.includes summary svg { transition: rotate 0.15s; }
+.includes[open] summary svg { rotate: 180deg; }
+.includes ul { display: grid; gap: 0.5rem; margin-top: 0.25rem; }
+.includes li { display: flex; gap: 0.625rem; }
+.includes li svg { flex-shrink: 0; margin-top: 0.1875rem; color: var(--primary-text); }
+.button { margin-top: auto; }
+.alone { margin-top: 1.25rem; padding: 1.25rem 1.5rem; border-radius: 14px; background: var(--card); }
+.alone ul { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+.alone a { display: inline-block; padding: 0.625rem 0; margin: -0.625rem 0; color: var(--primary-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.note { margin-top: 1.25rem; color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.375rem; }
+
+@media (min-width: 64rem) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card { display: grid; grid-row: span 6; grid-template-rows: subgrid; gap: 0; }
+  .alone ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+}

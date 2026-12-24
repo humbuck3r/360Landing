@@ -7,7 +7,7 @@ import styles from './Faq.module.css';
 
 export function Faq() {
   return (
-    <Section id="preguntas" tone="muted" width="narrow">
+    <Section id="preguntas" width="narrow">
       <h2 className={styles.title}>Preguntas frecuentes</h2>
       {faq.map((item) => (
         <details key={item.question} className={styles.item}>
@@ -18,7 +18,7 @@ export function Faq() {
       {links.whatsapp && (
         <div className={styles.contact}>
           <p>¿Te quedó otra duda?</p>
-          <ButtonLink href={links.whatsapp} variant="outline"><Icon name="whatsapp" size={20} /> Escribinos por WhatsApp</ButtonLink>
+          <ButtonLink href={links.whatsapp} variant="dark"><Icon name="whatsapp" size={20} /> Escribinos por WhatsApp</ButtonLink>
         </div>
       )}
     </Section>

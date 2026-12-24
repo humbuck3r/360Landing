@@ -4,18 +4,16 @@ import styles from './Section.module.css';
 interface Props {
   children: ReactNode;
   id?: string;
-  tone?: 'dark' | 'muted' | 'green';
+  /** Cada tono define sus propios colores de texto, tarjeta y borde (ver Section.module.css). */
+  tone?: 'light' | 'soft' | 'dark' | 'green';
   width?: 'wide' | 'narrow';
   className?: string;
-  /** Foto de fondo, cubierta con un velo verde. */
-  background?: string;
 }
 
 /** Banda de ancho completo con su contenedor centrado; className se aplica al contenedor. */
-export function Section({ children, id, tone = 'dark', width = 'wide', className = '', background }: Props) {
+export function Section({ children, id, tone = 'light', width = 'wide', className = '' }: Props) {
   return (
-    <section id={id} className={`${styles.section} ${styles[tone] ?? ''}`}>
-      {background && <img src={background} alt="" loading="lazy" className={styles.background} />}
+    <section id={id} className={`${styles.section} ${styles[tone]}`}>
       <div className={`${styles.container} ${styles[width]} ${className}`} data-reveal="wait">{children}</div>
     </section>
   );

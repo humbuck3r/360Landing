@@ -1,15 +1,14 @@
-import { discountLabel, type Offer } from '../../lib/offer';
-import { Brand } from '../ui/Brand';
+import { Logo } from '../ui/Logo';
 import { NavMenu } from './NavMenu';
 import styles from './Header.module.css';
 
-export function Header({ offer }: { offer: Offer | null }) {
+export function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Brand />
+        <a href="#" className={styles.logo}><Logo width={170} /></a>
         <div className={styles.actions}>
-          <a href="#comprar" className={styles.offer}>{discountLabel(offer) ?? 'Comprar'}</a>
+          <a href="#diagnostico" className={styles.cta}>Diagnóstico sin costo</a>
           <NavMenu />
         </div>
       </div>

@@ -1,19 +1,15 @@
-.button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  margin-top: 2rem; padding: 1rem 1.75rem; border-radius: 999px; color: var(--white);
-  font-size: 0.875rem; font-weight: 500; line-height: 1.25rem; letter-spacing: 0.025em;
-  text-transform: uppercase;
-  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.2s, translate 0.2s;
-}
-.button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
-.buy { background: var(--buy); }
-.outline { border: 1px solid rgb(255 255 255 / 40%); }
-.block { width: 100%; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 10px; font-weight: 700; line-height: 1.375rem; text-align: center; transition: background-color 0.15s, border-color 0.15s, box-shadow 0.2s, translate 0.2s; }
+.button:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 3px; }
+.primary { background: var(--buy); color: var(--white); }
+.outline { border: 1px solid currentColor; }
+.dark { background: var(--charcoal); color: var(--white); }
+.light { background: var(--white); color: var(--primary); }
 
 @media (hover: hover) {
-  .button:hover { box-shadow: 0 10px 24px -8px rgb(0 0 0 / 60%); translate: 0 -2px; }
-  .buy:hover { background: var(--buy-dark); }
-  .outline:hover { border-color: var(--white); background: rgb(255 255 255 / 8%); }
+  .button:hover { box-shadow: 0 10px 24px -8px rgb(0 0 0 / 45%); translate: 0 -2px; }
+  .primary:hover { background: var(--buy-dark); }
+  .outline:hover { background: rgb(255 255 255 / 10%); }
+  .dark:hover { background: var(--primary); }
 }
 @media (prefers-reduced-motion: reduce) {
   .button { transition: none; }

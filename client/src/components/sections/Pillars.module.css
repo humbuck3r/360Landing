@@ -1,17 +1,14 @@
-.title { max-width: 48rem; margin-top: 0.75rem; }
-.steps { display: grid; margin-top: 3rem; }
-.step { position: relative; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1.25rem; padding-bottom: 2.5rem; }
-.step:last-child { padding-bottom: 0; }
-/* Línea que une un pilar con el siguiente. */
-.step:not(:last-child)::before { position: absolute; top: 3.5rem; bottom: 0; left: 1.75rem; border-left: 2px dashed var(--border); content: ''; }
-.icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 1px solid var(--primary); border-radius: 50%; background: oklch(28% 0.045 174); color: var(--primary-text); }
-.number { color: var(--accent); font: 700 0.875rem/1.25rem var(--heading); }
-.step h3 { margin-top: 0.25rem; font-size: 1.25rem; line-height: 1.75rem; }
-.text { margin-top: 0.5rem; color: var(--muted-foreground); }
+.title { margin-top: 0.5rem; }
+.cards { display: grid; gap: 1rem; margin-top: 2rem; }
+.card { display: flex; gap: 1rem; padding: 1.5rem; border-radius: 14px; background: var(--card); }
+.number { color: var(--primary-text); font: 800 1.75rem/2rem var(--heading); }
+.card h3 { font-size: 1.125rem; line-height: 1.75rem; }
+.text { margin-top: 0.25rem; color: var(--muted-foreground); }
 
-@media (min-width: 48rem) {
-  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
-  .step { grid-template-columns: minmax(0, 1fr); align-content: start; padding-bottom: 0; }
-  .step:not(:last-child)::before { top: 1.75rem; right: -2rem; bottom: auto; left: 4rem; border-top: 2px dashed var(--border); border-left: 0; }
-  .step h3 { font-size: 1.5rem; line-height: 2rem; }
+@media (min-width: 64rem) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card { transition: translate 0.3s, box-shadow 0.3s; }
+  .card:hover { box-shadow: 0 16px 32px -16px rgb(0 0 0 / 25%); translate: 0 -4px; }
 }

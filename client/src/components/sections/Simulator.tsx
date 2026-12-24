@@ -13,7 +13,7 @@ export function Simulator() {
   const { score, level, levels } = simulatorExample;
 
   return (
-    <Section id="simulador" tone="muted" className={styles.content}>
+    <Section id="simulador" tone="dark" className={styles.content}>
       <div>
         <Eyebrow>Simulador de Empleabilidad 360°</Eyebrow>
         <h2 className={styles.title}>¿Qué tan preparado está tu perfil para Oil &amp; Gas?</h2>

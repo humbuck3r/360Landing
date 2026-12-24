@@ -1,53 +1,39 @@
-import { heroPoints, images } from '../../content/landing';
-import { discountLabel, formatPrice, type Offer } from '../../lib/offer';
+import { images, trust } from '../../content/landing';
+import { links } from '../../lib/config';
+import { externalProps } from '../../lib/links';
 import { ButtonLink } from '../ui/ButtonLink';
 import { Eyebrow } from '../ui/Eyebrow';
-import { Icon } from '../ui/Icon';
 import styles from './Hero.module.css';
 
-export function Hero({ offer }: { offer: Offer | null }) {
-  const discount = discountLabel(offer);
+export function Hero() {
   return (
-    <section className={styles.hero}>
+    <section className={`${styles.hero} ${links.video ? styles.withVideo : ''}`}>
       <img src={images.hero} alt="" width={1280} height={1600} className={styles.image} />
       <div className={styles.shade} />
       <div className={styles.inner}>
         <div className={styles.copy} data-reveal="wait">
-          <Eyebrow>Empleabilidad 360° Oil &amp; Gas</Eyebrow>
-          <h1 className={styles.title}>
-            ¿Querés trabajar en <span className={styles.mark}>Oil &amp; Gas</span> o dar un próximo paso en tu carrera profesional?
-          </h1>
-          <p className={styles.subtitle}>No alcanza con enviar CV. Necesitás una estrategia.</p>
+          <Eyebrow>Para entrar, volver o crecer en Oil &amp; Gas</Eyebrow>
+          <h1 className={styles.title}>Dejá de postularte sin respuesta y empezá a posicionarte en la industria.</h1>
           <p className={styles.lead}>
-            El Método 360° es una guía práctica para aprender a mostrar lo que sabés hacer, posicionarte profesionalmente
-            y moverte estratégicamente en el mercado laboral.
+            Probablemente no sea falta de experiencia: <strong>es falta de estrategia.</strong>
           </p>
-          <ul className={styles.points}>
-            {heroPoints.map((point) => (
-              <li key={point}>
-                <span className={styles.check}><Icon name="check" /></span>
-                {point}
-              </li>
-            ))}
-          </ul>
-          <div className={styles.offer}>
-            <img src={images.cover} alt="" width={745} height={1053} className={styles.thumb} />
-            <div>
-              {offer && (
-                <p className={styles.price}>
-                  {discount && <s className={styles.regular}>{formatPrice(offer, offer.regularPrice)}</s>}
-                  {formatPrice(offer, offer.price)}
-                </p>
-              )}
-              <p className={styles.detail}>Ebook digital de 94 páginas</p>
-            </div>
+          <div className={styles.actions}>
+            <ButtonLink href="#diagnostico">Agendá tu diagnóstico sin costo</ButtonLink>
+            {links.simulator && (
+              <ButtonLink href={links.simulator} variant="outline">Medí tu empleabilidad en 3 min</ButtonLink>
+            )}
           </div>
-          <ButtonLink href="#comprar">
-            Quiero mi ebook{discount && ` con ${discount}`} <Icon name="arrow" />
-          </ButtonLink>
         </div>
-        <img src={images.cover} alt="Tapa del ebook Método 360°" width={745} height={1053} className={styles.cover} />
+        {links.video && (
+          <a href={links.video} {...externalProps(links.video)} className={styles.video}>
+            <img src={images.video} alt="Fui reclutador en Oil & Gas: por esto no te llaman. Mirá el video" width={290} height={514} />
+            <span>Mirá en 40 segundos cómo trabajamos</span>
+          </a>
+        )}
       </div>
+      <ul className={styles.trust}>
+        {trust.map((item) => <li key={item.value ?? item.text}>{item.before} {item.value && <strong>{item.value}</strong>} {item.text}</li>)}
+      </ul>
     </section>
   );
 }

@@ -5,15 +5,19 @@ import styles from './ButtonLink.module.css';
 interface Props {
   href: string;
   children: ReactNode;
-  /** buy: solo para comprar. outline: el resto. */
-  variant?: 'buy' | 'outline';
-  block?: boolean;
+  /** primary: agendar el diagnóstico. outline: acción secundaria. dark: sobre tarjetas claras. light: sobre verde. */
+  variant?: 'primary' | 'outline' | 'dark' | 'light';
+  className?: string;
 }
 
-export function ButtonLink({ href, children, variant = 'buy', block = false }: Props) {
-  const classes = [styles.button, styles[variant], block && styles.block];
+export function ButtonLink({ href, children, variant = 'primary', className = '' }: Props) {
   return (
-    <a href={href} {...externalProps(href)} data-buy={variant === 'buy' || undefined} className={classes.filter(Boolean).join(' ')}>
+    <a
+      href={href}
+      {...externalProps(href)}
+      data-cta={href === '#diagnostico' || undefined}
+      className={`${styles.button} ${styles[variant]} ${className}`}
+    >
       {children}
     </a>
   );

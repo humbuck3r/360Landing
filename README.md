@@ -1,13 +1,13 @@
 # Landing Empleabilidad 360°
 
-Página principal de Empleabilidad 360° Oil & Gas. Presenta y vende el ebook **Método 360°**, muestra los casos de éxito y lleva al simulador de empleabilidad y a la landing del ebook. La compra se hace en Hotmart y las consultas llegan por WhatsApp.
+Página principal de Empleabilidad 360° Oil & Gas. Presenta el Método 360°, los tres programas de acompañamiento y los casos de éxito, y lleva a agendar un diagnóstico sin costo. También enlaza al simulador de empleabilidad y a la landing del ebook.
 
 ## Tecnología
 
 | Carpeta | Qué es | Puerto |
 | --- | --- | --- |
 | `client/` | Landing en React, con Vite, TypeScript y CSS Modules | 5175 |
-| `server/` | API en Next.js, que informa el precio y el descuento | 4002 |
+| `server/` | API en Next.js, que informa el precio del ebook | 4002 |
 
 No usa base de datos: la landing no guarda datos de los visitantes.
 
@@ -45,10 +45,10 @@ Los archivos `.env` no se suben al repositorio. Después de cambiar uno, hay que
 | Variable | Para qué |
 | --- | --- |
 | `VITE_API_URL` | Dirección de la API |
-| `VITE_CHECKOUT_URL` | Link de compra en Hotmart |
-| `VITE_INSTAGRAM_URL` | Perfil de Instagram |
+| `VITE_INSTAGRAM_URL`, `VITE_LINKEDIN_URL` | Redes del pie. Vacío = no se muestra |
+| `VITE_CALENDLY_URL` | Agenda del diagnóstico. Vacío = se coordina por WhatsApp |
+| `VITE_VIDEO_URL` | Video de la portada. Vacío = la portada va sin video |
 | `VITE_WHATSAPP_NUMBER` | WhatsApp de contacto, con código de país y sin espacios. Vacío = no se muestra |
-| `VITE_COMMUNITY_URL` | Invitación al grupo de la comunidad. Vacío = no se muestra el botón |
 | `VITE_SIMULATOR_URL` | Dirección del simulador. Vacío = no se muestran sus enlaces |
 | `VITE_EBOOK_URL` | Dirección de la landing del ebook. Vacío = no se muestran sus enlaces |
 
@@ -58,18 +58,19 @@ Los archivos `.env` no se suben al repositorio. Después de cambiar uno, hay que
 | --- | --- |
 | `CLIENT_ORIGIN` | Dirección de la landing, para permitir sus consultas a la API |
 | `CURRENCY` | Moneda, por ejemplo `ARS` |
-| `PRICE` | Precio vigente |
-| `REGULAR_PRICE` | Precio anterior. Si es igual a `PRICE`, no se muestra descuento |
+| `PRICE` | Precio vigente del ebook |
+| `REGULAR_PRICE` | Precio anterior del ebook. La API lo informa, pero esta landing no lo muestra |
 
 ## Dónde se cambia cada cosa
 
 | Qué | Dónde |
 | --- | --- |
-| Precio (el % OFF y el ahorro se calculan solos) | `server/.env` |
+| Precio del ebook | `server/.env` |
+| Programas y servicios, con sus precios | `client/src/content/landing.ts` |
 | Links, teléfono y direcciones de las otras webs | `client/.env` |
-| Módulos, casos de éxito, preguntas frecuentes, términos e imágenes | `client/src/content/landing.ts` |
+| Problemas, pilares, casos de éxito, preguntas frecuentes, términos e imágenes | `client/src/content/landing.ts` |
 | Títulos y párrafos de cada sección | `client/src/components/sections/` |
-| Título y descripción para Google y redes (dice "20% OFF" fijo) | `client/index.html` |
+| Título y descripción para Google y redes | `client/index.html` |
 | Colores y tipografías | `client/src/styles/global.css` |
 | Imágenes | `client/public/images/` |
 
@@ -85,7 +86,7 @@ Los archivos `.env` no se suben al repositorio. Después de cambiar uno, hay que
 3. Servir la carpeta `client/dist` como sitio estático.
 4. Dejar la API corriendo con `npm run start -w server` y redirigir hacia el puerto 4002 las consultas a `/api/`. En ese caso, `VITE_API_URL` y `CLIENT_ORIGIN` son el mismo dominio de la landing.
 
-Para cambiar el precio en producción alcanza con editar `server/.env` y reiniciar la API.
+Para cambiar el precio del ebook en producción alcanza con editar `server/.env` y reiniciar la API.
 
 ## Versiones anteriores
 
@@ -99,7 +100,8 @@ Hay un commit por cada cambio de diseño (`git log --oneline`) y una etiqueta po
 | `version-4` | Módulos y adelantos del ebook |
 | `version-5` | Favicon |
 | `version-6` | Casos de éxito |
+| `version-7` | Última versión centrada en el ebook, con WhatsApp |
 
 ## Contenido protegido
 
-El ebook es un producto pago. Este repositorio tiene solo capturas elegidas, y en los adelantos el contenido está borroneado. No subir el PDF.
+El ebook es un producto pago: no subir el PDF a este repositorio.

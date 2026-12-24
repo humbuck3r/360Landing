@@ -1,8 +1,9 @@
-.title { margin-bottom: 2.5rem; text-align: center; }
+.title { margin-bottom: 2.5rem; }
 .item { border-bottom: 1px solid var(--border); }
 .item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; font: 600 1rem/1.5rem var(--heading); cursor: pointer; }
 .item summary::-webkit-details-marker { display: none; }
 .item summary svg { flex-shrink: 0; color: var(--muted-foreground); transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1); }
 .item[open] summary svg { transform: rotate(180deg); }
-.answer { padding-bottom: 1rem; color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
+.answer { padding-bottom: 1rem; color: var(--muted-foreground);  }
 .contact { margin-top: 2rem; text-align: center; }
+.contact a { margin-top: 1rem; }

@@ -1,6 +1,6 @@
 .button { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 20; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #25d366; color: var(--white); box-shadow: 0 8px 24px rgb(0 0 0 / 45%); transition: translate 0.2s; }
 .button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
-/* Alto de la barra de compra del celular. */
+/* Alto de la barra del diagnóstico del celular. */
 .raised { translate: 0 -4.5rem; }
 
 @media (min-width: 48rem) {

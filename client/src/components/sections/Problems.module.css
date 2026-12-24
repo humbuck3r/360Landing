@@ -1,18 +1,17 @@
-.heading { max-width: 48rem; }
-.highlight { color: var(--primary-text); }
-.text { margin-top: 1.25rem; color: var(--muted-foreground); }
-.rows { display: grid; gap: 1rem; margin-top: 2.5rem; }
-.row { display: grid; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
-.side { display: flex; align-items: flex-start; gap: 0.75rem; padding: 1.25rem; }
-.side svg { flex-shrink: 0; margin-top: 0.125rem; }
-.label { margin-bottom: 0.25rem; font-size: 0.75rem; font-weight: 500; line-height: 1rem; }
-.before { color: var(--muted-foreground); }
-.after { background: oklch(46% 0.08 172 / 22%); font-weight: 500; }
-.after svg, .after .label { color: var(--primary-text); }
-.quote { margin-top: 3rem; padding-left: 1.25rem; border-left: 4px solid var(--accent); color: var(--primary-text); font: 700 1.25rem/1.75rem var(--heading); }
+.list { display: grid; gap: 0.75rem; margin-top: 2rem; }
+.list li { display: flex; align-items: center; gap: 1rem; padding: 1.125rem 1.25rem; border: 1px solid var(--border); border-radius: 12px; font-weight: 700; }
+.number { color: var(--accent); font: 800 1.125rem/1.5rem var(--heading); }
+.banner { display: grid; gap: 1.25rem; margin-top: 1.25rem; padding: 1.5rem; border-radius: 14px; background: var(--primary); color: var(--white); }
+.banner p { font: 700 1.25rem/1.75rem var(--heading); }
 
-@media (min-width: 48rem) {
-  .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .side { padding: 1.5rem; }
-  .quote { font-size: 1.875rem; line-height: 2.25rem; }
+@media (min-width: 40rem) {
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+  .list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .banner { grid-template-columns: 1fr auto; align-items: center; padding: 1.75rem 2rem; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .list li { transition: translate 0.3s, border-color 0.3s; }
+  .list li:hover { border-color: var(--accent); translate: 0 -4px; }
 }

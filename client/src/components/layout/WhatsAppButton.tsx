@@ -1,12 +1,12 @@
-import { useBuyButtonVisible } from '../../hooks/useBuyButtonVisible';
+import { useCtaVisible } from '../../hooks/useCtaVisible';
 import { links } from '../../lib/config';
 import { externalProps } from '../../lib/links';
 import { Icon } from '../ui/Icon';
 import styles from './WhatsAppButton.module.css';
 
-/** Botón flotante de contacto. En el celular sube cuando aparece la barra de compra (BuyBar). */
+/** Botón flotante de contacto. En el celular sube cuando aparece la barra del diagnóstico (DiagnosisBar). */
 export function WhatsAppButton() {
-  const barHidden = useBuyButtonVisible();
+  const barHidden = useCtaVisible();
   if (!links.whatsapp) return null;
   return (
     <a

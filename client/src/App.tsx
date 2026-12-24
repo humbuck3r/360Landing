@@ -1,53 +1,41 @@
-import { BuyBar } from './components/layout/BuyBar';
+import { DiagnosisBar } from './components/layout/DiagnosisBar';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { WhatsAppButton } from './components/layout/WhatsAppButton';
 import { Author } from './components/sections/Author';
 import { Cases } from './components/sections/Cases';
-import { Community } from './components/sections/Community';
-import { Facts } from './components/sections/Facts';
+import { Diagnosis } from './components/sections/Diagnosis';
 import { Faq } from './components/sections/Faq';
-import { FinalCta } from './components/sections/FinalCta';
 import { Hero } from './components/sections/Hero';
-import { Includes } from './components/sections/Includes';
-import { Modules } from './components/sections/Modules';
 import { Pillars } from './components/sections/Pillars';
-import { Preview } from './components/sections/Preview';
-import { Pricing } from './components/sections/Pricing';
 import { Problems } from './components/sections/Problems';
+import { Programs } from './components/sections/Programs';
 import { Simulator } from './components/sections/Simulator';
 import { Terms } from './components/sections/Terms';
-import { TopicsStrip } from './components/sections/TopicsStrip';
 import { useOffer } from './hooks/useOffer';
 import { useReveal } from './hooks/useReveal';
 
 export function App() {
-  const { offer, failed } = useOffer();
+  const offer = useOffer();
   useReveal();
 
   return (
     <>
-      <Header offer={offer} />
+      <Header />
       <main>
-        <Hero offer={offer} />
-        <Facts />
+        <Hero />
         <Problems />
-        <TopicsStrip />
         <Pillars />
-        <Modules />
         <Simulator />
-        <Includes />
-        <Preview />
-        <Author />
         <Cases />
-        <Pricing offer={offer} failed={failed} />
+        <Programs offer={offer} />
+        <Author />
         <Faq />
-        <Community />
-        <FinalCta offer={offer} />
+        <Diagnosis />
         <Terms />
       </main>
       <Footer />
-      <BuyBar offer={offer} />
+      <DiagnosisBar />
       <WhatsAppButton />
     </>
   );

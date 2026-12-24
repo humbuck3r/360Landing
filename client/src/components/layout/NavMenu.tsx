@@ -7,11 +7,9 @@ import styles from './NavMenu.module.css';
 const items = [
   { id: 'metodo', label: 'Método' },
   ...(links.simulator ? [{ id: 'simulador', label: 'Simulador' }] : []),
-  { id: 'ebook', label: 'Ebook' },
-  { id: 'autor', label: 'Autor' },
   { id: 'casos', label: 'Casos' },
+  { id: 'programas', label: 'Programas' },
   { id: 'preguntas', label: 'Preguntas' },
-  { id: 'comunidad', label: 'Comunidad' },
 ];
 const ids = items.map((item) => item.id);
 

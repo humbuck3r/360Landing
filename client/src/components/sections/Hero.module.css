@@ -1,42 +1,38 @@
-.hero { position: relative; isolation: isolate; overflow: clip; padding: 2.5rem 1.25rem 3rem; }
+.hero { position: relative; isolation: isolate; overflow: clip; padding: 3rem 1.25rem 2rem; }
 .image { position: absolute; inset: 0; z-index: -20; width: 100%; height: 100%; object-fit: cover; }
-.shade { position: absolute; inset: 0; z-index: -10; background: linear-gradient(to right in oklab, var(--background) 0%, oklch(13% 0 0 / 85%) 50%, oklch(13% 0 0 / 40%) 100%); }
+.shade { position: absolute; inset: 0; z-index: -10; background: linear-gradient(to right, var(--background) 25%, rgb(46 46 46 / 88%) 60%, rgb(46 46 46 / 45%)); }
 .inner { display: grid; align-items: center; gap: 3rem; max-width: 72rem; margin: 0 auto; }
-.copy { max-width: 42rem; }
-.title { margin-top: 1rem; font-size: 1.875rem; font-weight: 700; line-height: 1.1; text-transform: uppercase; }
-/* Trazo de marcador detrás de las palabras clave. */
-.mark { display: inline-block; padding: 0 0.15em; background: linear-gradient(100deg, var(--buy), var(--accent)); border-radius: 0.2em; line-height: 0.92; white-space: nowrap; }
-.subtitle { margin-top: 1.25rem; color: var(--primary-text); font: 600 1.25rem/1.75rem var(--heading); }
-.lead { max-width: 36rem; margin-top: 1rem; color: var(--muted-foreground); }
-.points { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
-.points li { display: flex; align-items: center; gap: 0.75rem; }
-.check { display: grid; flex-shrink: 0; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: oklch(64% 0.16 48 / 15%); color: var(--accent); }
-.offer { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
-.thumb { width: 4rem; border: 1px solid var(--border); border-radius: 6px; }
-.price { font: 700 1.5rem/2rem var(--heading); }
-.regular { margin-right: 0.5rem; color: var(--muted-foreground); font: 400 1rem/2rem var(--body); }
-.detail { color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; }
-.cover { display: none; }
+.copy { max-width: 44rem; }
+.title { margin-top: 1rem; font-size: 2rem; line-height: 1.15; text-wrap: balance; }
+.lead { margin-top: 1.25rem; font-size: 1.125rem; line-height: 1.75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.actions a { flex: 1 1 17rem; }
+.video { justify-self: center; color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.25rem; text-align: center; }
+.video img { margin-bottom: 0.75rem; border-radius: 16px; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 60%); }
+.trust { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; max-width: 72rem; margin: 2.5rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / 15%); color: rgb(255 255 255 / 85%); }
+.trust strong { color: var(--white); font-family: var(--heading); }
 
 @media (min-width: 48rem) {
-  .hero { padding-block: 5rem 6rem; }
+  .hero { padding-top: 6rem; }
+  .withVideo { padding-top: 3rem; }
   .title { font-size: 3rem; }
-  .subtitle { font-size: 1.5rem; line-height: 2rem; }
+  .actions a { flex: 0 0 auto; }
+  .trust { margin-top: 5rem; }
+  .withVideo .trust { margin-top: 2.5rem; }
 }
 @media (min-width: 64rem) {
-  .inner { grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); }
-  .thumb { display: none; }
-  .cover { display: block; justify-self: end; width: min(100%, 21rem); border: 1px solid rgb(255 255 255 / 15%); border-radius: 10px; box-shadow: 0 30px 60px -15px rgb(0 0 0 / 80%); rotate: 2deg; }
+  .withVideo .inner { grid-template-columns: minmax(0, 1fr) auto; }
 }
-
-/* La foto y la tapa se mueven a distinta velocidad que el texto. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .video img { transition: scale 0.3s; }
+  .video:hover img { scale: 1.02; }
+}
+/* La foto se mueve a distinta velocidad que el texto. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
-    .image, .cover { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
-    .image { --drift: 8rem; }
-    .cover { --drift: -4rem; --turn: -6deg; }
+    .image { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
   }
 }
 @keyframes drift {
-  to { translate: 0 var(--drift); rotate: var(--turn, 0deg); }
+  to { translate: 0 8rem; }
 }

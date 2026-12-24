@@ -1,26 +1,24 @@
 :root {
-  --background: oklch(13% 0 0);
+  --background: #2e2e2e;
   --foreground: oklch(97% 0 0);
-  --card: oklch(19% 0.004 240);
-  --muted: oklch(17% 0.004 200);
-  --muted-foreground: oklch(72% 0.01 200);
-  --border: oklch(30% 0.01 200);
-  --footer: oklch(10% 0 0);
+  --card: #3b4143;
+  --muted-foreground: #c9cfcd;
+  --border: #4b5153;
+  --charcoal: #2e2e2e;
   --white: oklch(100% 0 0);
-  --primary: oklch(46% 0.08 172);
+  --primary: #1f6f5b;
   /* Verde para textos: el de los fondos no se lee sobre negro. */
-  --primary-text: oklch(68% 0.11 172);
-  --primary-dark: oklch(37% 0.065 174);
-  --accent: oklch(64% 0.16 48);
-  /* Naranja de compra: más oscuro que --accent para que se lea el texto blanco. */
+  --primary-text: #7cc9b2;
+  --accent: #ee9a62;
+  /* Naranja del diagnóstico: más oscuro que --accent para que se lea el texto blanco. */
   --buy: oklch(56% 0.15 46);
   --buy-dark: oklch(50% 0.14 46);
-  --body: Inter, sans-serif;
-  --heading: Poppins, sans-serif;
+  --body: Lato, sans-serif;
+  --heading: Montserrat, sans-serif;
 }
 
 *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-family: var(--body); line-height: 1.5; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { font-family: var(--body); line-height: 1.5; scroll-behavior: smooth; scroll-padding-top: 2rem; -webkit-text-size-adjust: 100%; }
 html:has(dialog[open]) { overflow: hidden; }
 body { background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { font-family: var(--heading); letter-spacing: -0.02em; }
@@ -32,7 +30,7 @@ img, svg { display: block; vertical-align: middle; }
 img { max-width: 100%; height: auto; }
 
 @media (min-width: 48rem) {
-  h2 { font-size: 2.75rem; line-height: 1.15; }
+  h2 { font-size: 2.25rem; line-height: 1.2; }
 }
 
 /* Los hijos de [data-reveal] entran de a uno al llegar a la pantalla (ver hooks/useReveal.ts). */

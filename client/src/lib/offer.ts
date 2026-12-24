@@ -1,12 +1,9 @@
 import { apiUrl } from './config';
 
-/** Respuesta de GET /api/offer (ver server/src/lib/offer.ts). */
+/** Precio del ebook: parte que usa la landing de la respuesta de GET /api/offer (ver server/src/lib/offer.ts). */
 export interface Offer {
   currency: string;
   price: number;
-  regularPrice: number;
-  discountPercent: number;
-  savings: number;
 }
 
 export async function fetchOffer(signal: AbortSignal): Promise<Offer> {
@@ -15,12 +12,7 @@ export async function fetchOffer(signal: AbortSignal): Promise<Offer> {
   return response.json();
 }
 
-/** 20000 -> 'ARS $20.000' */
-export function formatPrice(offer: Offer, amount: number): string {
-  return `${offer.currency} $${new Intl.NumberFormat('es-AR').format(amount)}`;
-}
-
-/** '20% OFF', o null si no hay descuento o todavía no cargó el precio. */
-export function discountLabel(offer: Offer | null): string | null {
-  return offer?.discountPercent ? `${offer.discountPercent}% OFF` : null;
+/** 20000 -> 'ARS 20.000' */
+export function formatPrice(amount: number, currency = 'ARS'): string {
+  return `${currency} ${new Intl.NumberFormat('es-AR').format(amount)}`;
 }

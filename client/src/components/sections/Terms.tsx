@@ -19,9 +19,9 @@ export function Terms() {
 
   if (!open) return null;
   return (
-    <Section id="terminos" tone="muted" width="narrow">
+    <Section id="terminos" tone="soft" width="narrow">
       <div className={styles.header}>
-        <h2>Términos y condiciones</h2>
+        <h2>Términos y condiciones del e-book</h2>
         <a href="#" className={styles.close}>Cerrar</a>
       </div>
       <div className={styles.items}>

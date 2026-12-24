@@ -1,73 +1,34 @@
-import type { IconName } from '../components/ui/Icon';
-
 // Textos de la landing. Las imágenes están en client/public/images.
 export const images = {
+  logo: '/images/logo.png',
   hero: '/images/hero.jpg',
-  cover: '/images/tapa.jpg',
-  index: '/images/indice.jpg',
+  video: '/images/video.jpg',
   author: '/images/autor.jpg',
   simulator: '/images/hero.jpg',
 };
 
-export const heroPoints = [
-  'Mejorá tu CV y perfil profesional.',
-  'Aprendé a posicionarte en Oil & Gas.',
-  'Organizá tu búsqueda laboral con estrategia.',
-];
-
-// Temas que trabaja el ebook: cinta que se desplaza al bajar.
-export const topics = ['CV', 'LinkedIn', 'Entrevistas', 'Contactos', 'Psicotécnicos', 'Preocupacionales', 'Primeros 30 días', 'Oil & Gas'];
-
-// Datos reales del ebook y del autor.
-export const facts = [
-  { value: '94', label: 'páginas' },
-  { value: '5', label: 'módulos' },
-  { value: '45 min', label: 'de encuentro grupal online' },
-  { value: '+10 años', label: 'de experiencia en RRHH' },
+// Datos de confianza de la portada. "78 en 2026" es un dato del cliente: actualizar número y año juntos.
+export const trust: { before?: string; value?: string; text?: string }[] = [
+  { value: '+10 años', text: 'en Recursos Humanos' },
+  { value: '8 años', text: 'en Oil & Gas' },
+  { before: 'Lideré selección en', value: 'Techint y PECOM' },
+  { value: '78 personas', text: 'acompañadas en 2026' },
+  { text: '100% online · No vendemos puestos' },
 ];
 
 export const problems = [
-  { before: 'Enviás CV y no recibís respuestas.', after: 'Mejorás tu CV y tu perfil profesional.' },
-  { before: 'No sabés cómo destacar tu experiencia.', after: 'Aprendés a comunicar lo que podés aportar.' },
-  {
-    before: 'No tenés una estrategia clara para acercarte a las empresas.',
-    after: 'Organizás tu búsqueda, identificás empresas y desarrollás contactos.',
-  },
+  'Mandás CV y nadie te llama',
+  'Creés que sin contactos no entrás',
+  'No sabés cómo contar tu experiencia',
+  'Tu LinkedIn no te ayuda',
+  'Te trabás en las entrevistas',
+  'Estás estancado en tu puesto',
 ];
 
-export const pillars: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'user', title: 'Lo que sabés hacer.', text: 'Identificá tus fortalezas, competencias y experiencia. Trabajá tu CV y aprendé a comunicar lo que podés aportar.' },
-  { icon: 'eye', title: 'Cómo lo mostrás.', text: 'Mejorá tu presentación profesional, optimizá LinkedIn y comunicá tu propuesta de valor.' },
-  { icon: 'compass', title: 'Cómo te movés.', text: 'Organizá tu búsqueda, identificá empresas, desarrollá contactos y preparate para entrevistas.' },
-];
-
-// Temas y resultado de cada módulo, tal como figuran en el ebook. Son los títulos, sin el contenido.
-export const modules = [
-  {
-    name: 'Qué hacés', image: '/images/modulo-01.jpg', text: 'Tu base profesional: qué sabés hacer y a qué puesto apuntás.',
-    topics: ['Experiencia bien definida', 'Formación que realmente suma', 'Posicionamiento', 'Mapa de la industria y puestos', 'Cómo entrar desde otro rubro', 'Documentación y requisitos'],
-    result: 'tu frase de posicionamiento y tres experiencias reescritas.',
-  },
-  {
-    name: 'Cómo lo mostrás', image: '/images/modulo-02.jpg', text: 'Tu perfil: CV, LinkedIn y entrevistas que comunican tu valor.',
-    topics: ['CV estratégico, no genérico', 'CV antes y después', 'Palabras clave y filtros ATS', 'LinkedIn en 10 puntos', 'Tu presentación en entrevistas', 'Preguntas frecuentes'],
-    result: 'tu CV en PDF, tu LinkedIn alineado y tu presentación practicada.',
-  },
-  {
-    name: 'Cómo conseguir trabajo', image: '/images/modulo-03.jpg', text: 'Tu estrategia: canales, contactos y seguimiento.',
-    topics: ['Cómo funciona el mercado', 'Canales reales de búsqueda', 'Contacto estratégico', 'Seguimiento de postulaciones', 'Plantillas de mensajes', 'Diagnóstico de tu búsqueda'],
-    result: 'una rutina diaria de postulaciones y contactos en marcha.',
-  },
-  {
-    name: 'Cómo destacar', image: '/images/modulo-04.jpg', text: 'Pasar procesos reales y sostener el trabajo.',
-    topics: ['Entrevistas en Oil & Gas', 'Cómo hablar de seguridad', 'Psicotécnicos', 'Preocupacionales', 'Adaptación a campo y diagrama', 'Tus primeros 30 días'],
-    result: 'respuestas preparadas y tu documentación lista.',
-  },
-  {
-    name: 'Cómo crecer', image: '/images/modulo-05.jpg', text: 'Dejar de ser uno más y construir una carrera.',
-    topics: ['De operario a perfil calificado', 'Formación estratégica', 'Visibilidad interna', 'Relación con supervisores', 'Rutas de crecimiento', 'Cómo pedir un ascenso'],
-    result: 'tu plan de crecimiento personal.',
-  },
+export const pillars = [
+  { title: 'Lo que sabés hacer', text: 'Tus fortalezas y tu experiencia traducidas al lenguaje del sector.' },
+  { title: 'Cómo mostrás tu perfil', text: 'CV ATS, carta, foto y LinkedIn en el idioma de operadoras y contratistas.' },
+  { title: 'Cómo generás oportunidades', text: 'Empresas objetivo, networking, entrevistas y plan de carrera.' },
 ];
 
 export const simulatorPoints = [
@@ -78,44 +39,6 @@ export const simulatorPoints = [
 
 // Resultado de muestra que se dibuja en la sección del simulador.
 export const simulatorExample = { score: 72, levels: ['Base', 'Profesional', 'Premium'], level: 'Profesional' };
-
-// layout: 'ebook' es la tarjeta grande con las páginas; 'wide' ocupa dos columnas.
-export const includes: { layout: 'ebook' | 'normal' | 'wide'; icon: IconName; title: string; text: string }[] = [
-  { layout: 'ebook', icon: 'file', title: 'Ebook digital', text: 'Más de 90 páginas con contenidos, recomendaciones y herramientas para gestionar tu empleabilidad.' },
-  { layout: 'normal', icon: 'pen', title: 'Ejercicios prácticos', text: 'Actividades para trabajar tu CV, LinkedIn, presentación profesional y estrategia de búsqueda, con un checklist al cierre de cada módulo.' },
-  { layout: 'normal', icon: 'chat', title: 'Comunidad WhatsApp', text: 'Acceso gratuito a la comunidad Empleabilidad 360° para compartir información, experiencias y conectar.' },
-  { layout: 'wide', icon: 'video', title: 'Encuentro grupal', text: 'Un encuentro grupal online único de 45 minutos, donde vamos a despejar dudas sobre el material, explicar cómo ejecutar cada módulo y anticipar los errores o dificultades más frecuentes que pueden aparecer durante el proceso, para que sepas cómo superarlos.' },
-];
-
-// La primera es la tapa: se muestra más grande que el resto.
-// Los adelantos tienen la parte de abajo borroneada en la propia imagen: el contenido completo no se publica.
-export const previews = [
-  { src: '/images/tapa.jpg', alt: 'Tapa del ebook Método 360°', caption: 'Tapa del ebook · 94 páginas' },
-  { src: '/images/como-funciona.jpg', alt: 'Cómo funciona el Método 360°', caption: 'Cómo funciona el Método 360°' },
-  { src: '/images/adelanto-puestos.jpg', alt: 'Adelanto de la página 1.5: los niveles de puestos, de ingreso a conducción', caption: 'Adelanto 1.5 · Puestos: por dónde se entra' },
-  { src: '/images/adelanto-ats.jpg', alt: 'Adelanto de la página 2.5: qué es un ATS', caption: 'Adelanto 2.5 · ATS y palabras clave' },
-  { src: '/images/adelanto-diagnostico.jpg', alt: 'Adelanto de la página 3.8: embudo de postulaciones, respuestas, entrevistas y ofertas', caption: 'Adelanto 3.8 · Dónde se traba tu búsqueda' },
-  { src: '/images/adelanto-30-dias.jpg', alt: 'Adelanto de la página 4.11: la primera semana de trabajo', caption: 'Adelanto 4.11 · Tus primeros 30 días' },
-  { src: '/images/checklists.jpg', alt: 'Checklists al final de cada módulo', caption: 'Checklists al final de cada módulo' },
-];
-
-export const authorBio = [
-  'Juan Pablo Ibarra es un profesional de Recursos Humanos con más de 10 años de experiencia, 8 de ellos vinculados a la industria Oil & Gas.',
-  'Creó Empleabilidad 360° para compartir herramientas reales y ayudar a las personas a desarrollar su empleabilidad, conseguir trabajo, crecer y desarrollarse profesionalmente.',
-];
-
-// Frase del cierre del módulo 3 del ebook.
-export const authorQuote = 'No es el que más CV manda. Es el que mejor estrategia tiene.';
-
-export const authorCompanies = ['Techint', 'Pecom'];
-
-export const authorStats = [
-  { value: '+10', label: 'Años en Recursos Humanos' },
-  { value: '8', label: 'Años en Oil & Gas' },
-];
-
-// Dato del cliente: personas que pasaron por el programa (no por el ebook ni contratadas). Actualizar número y año juntos.
-export const programStat = { value: '78', text: 'personas pasaron por el programa Empleabilidad 360° en 2026.' };
 
 // Casos reales, con autorización de cada persona. Textos tal como los pasó el cliente: no agregar datos sin confirmar.
 export const cases = [
@@ -136,35 +59,49 @@ export const cases = [
   },
 ];
 
-export const purchaseItems = [
-  'Ebook digital Método 360°.',
-  'Ejercicios prácticos.',
-  'Encuentro grupal online de 45 minutos.',
-  'Acceso a comunidad de WhatsApp.',
+// Precios en pesos argentinos. El del ebook no está acá: sale de server/.env.
+export const programs = [
+  {
+    moment: 'Quiero entrar', name: 'Base 360°', price: 180000, duration: '15 días', featured: false,
+    summary: '3 encuentros grupales · armás tus herramientas con nuestras plantillas',
+    includes: ['Diagnóstico y calendario día por día', 'CV, LinkedIn y carta: los corregimos y aprobamos', 'Guía de foto y de empresas objetivo', 'Preparación para entrevistas', 'Consultas por WhatsApp 2 días por semana'],
+  },
+  {
+    moment: 'Quiero volver o cambiar', name: 'Profesional 360°', price: 350000, duration: '30 días', featured: true,
+    summary: '5 sesiones individuales · te entregamos las herramientas listas',
+    includes: ['CV, carta, foto y LinkedIn hechos por el equipo', '4 empresas objetivo', 'Simulacro de entrevista con devolución', 'Cómo evaluar una oferta y tus primeros 30 días', 'Consultas por WhatsApp 3 días por semana'],
+  },
+  {
+    moment: 'Quiero crecer', name: 'Premium 360°', price: 550000, duration: '45 días', featured: false,
+    summary: '9 sesiones individuales · seguimiento semanal',
+    includes: ['Todo lo del Profesional', '2 CV adaptados y 10 empresas objetivo', '2 simulacros y preparaciones exprés', 'Marca personal, negociación y plan de carrera', 'Consultas de lunes a viernes'],
+  },
 ];
 
-export const communityPoints: { icon: IconName; text: string }[] = [
-  { icon: 'chat', text: 'Compartí información del sector.' },
-  { icon: 'users', text: 'Intercambiá experiencias con otras personas.' },
-  { icon: 'compass', text: 'Conectá con quienes también se interesan en Oil & Gas.' },
-];
-
-export const purchaseSteps: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'lock', title: 'Pagás en Hotmart', text: 'Elegís el medio de pago y completás la compra de forma segura.' },
-  { icon: 'mail', title: 'Recibís el acceso', text: 'Llega al correo que ingresaste al comprar, una vez confirmado el pago.' },
-  { icon: 'users', title: 'Te sumás al encuentro', text: 'Te avisamos la fecha y el horario del encuentro grupal online.' },
+export const services = [
+  { name: 'CV profesional', price: 50000 },
+  { name: 'LinkedIn', price: 60000 },
+  { name: 'Pack CV + LinkedIn', price: 90000 },
 ];
 
 export const faq = [
-  { question: '¿Necesito experiencia en Oil & Gas?', answer: 'No. Está pensado tanto para quienes quieren ingresar a la industria como para quienes ya trabajan en ella y buscan crecer o cambiar laboralmente.' },
-  { question: 'Vengo de otro rubro, ¿me sirve?', answer: 'Sí. El módulo 1 dedica un apartado a traducir la experiencia de otros sectores, como construcción, transporte, gastronomía o fábrica, al idioma de Oil & Gas.' },
-  { question: '¿Cuánto tiempo necesito para aplicarlo?', answer: 'El ebook trae un plan de 30 días, organizado semana a semana. El ritmo recomendado es de 30 a 60 minutos por día.' },
-  { question: '¿Cómo recibo el ebook?', answer: 'Una vez confirmado el pago, recibirás el acceso al material digital.' },
-  { question: '¿Incluye un encuentro grupal?', answer: 'Sí. Incluye un encuentro grupal online único de 45 minutos, donde vamos a despejar dudas sobre el material, explicar cómo ejecutar cada módulo y anticipar los errores o dificultades más frecuentes que pueden aparecer durante el proceso.' },
-  { question: '¿La comunidad tiene costo?', answer: 'No. La comunidad de WhatsApp es gratuita y abierta. El encuentro grupal es un beneficio para compradores.' },
-  { question: '¿Me garantiza conseguir trabajo?', answer: 'No es una agencia de empleo ni un servicio de colocación laboral. Es una herramienta para aprender a gestionar mejor tu empleabilidad y desarrollar tus propias oportunidades.' },
+  { question: '¿Ustedes me consiguen trabajo?', answer: 'No. No ofrecemos puestos ni recibimos CV para búsquedas. Te preparamos para que el sector te vea y generes tus oportunidades.' },
+  { question: '¿Necesito experiencia previa en Oil & Gas?', answer: 'No. Si venís de otro rubro, trabajamos cómo traducir tu experiencia. Si no tenés formación del sector, te orientamos sobre qué curso sumar.' },
+  { question: '¿Cuánto tiempo tengo que dedicarle?', answer: 'Entre 2 y 5 horas por semana, según el programa.' },
+  { question: '¿Es todo online?', answer: 'Sí. Las sesiones y encuentros son por videollamada y las consultas, por WhatsApp.' },
+  // Falta que el cliente confirme los medios de pago.
+  { question: '¿Cómo pago? ¿Y si estoy fuera de Argentina?', answer: 'Consultanos los medios de pago por WhatsApp. Si estás fuera de Argentina, te pasamos el valor en dólares.' },
+  { question: '¿Me piden la contraseña de LinkedIn?', answer: 'Nunca. Te entregamos los textos y la guía, y vos los cargás.' },
 ];
 
+export const diagnosisSteps = [
+  { title: 'Respondés unas preguntas', text: 'tu situación y tu objetivo' },
+  { title: 'Elegís tu horario', text: 'te confirmamos por WhatsApp' },
+  { title: 'Diagnóstico sin costo', text: 'vemos qué te está frenando' },
+  { title: 'Tu próximo paso', text: 'a veces alcanza con el e-book' },
+];
+
+// Son los términos del ebook. Faltan los de los programas y servicios.
 // El punto 8 (Contacto) lleva un link y está en components/sections/Terms.tsx.
 export const terms = [
   { title: 'Producto', text: 'El Método 360° – Empleabilidad Oil & Gas es un producto digital creado por Juan Pablo Ibarra. Incluye un ebook en formato digital con ejercicios prácticos, un encuentro grupal online único de 45 minutos y acceso gratuito a la comunidad de WhatsApp Empleabilidad 360°.' },

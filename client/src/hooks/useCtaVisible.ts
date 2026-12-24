@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-/** true mientras haya algún botón de compra (marcado con data-buy) a la vista. */
-export function useBuyButtonVisible() {
+/** true mientras haya algún botón de diagnóstico (marcado con data-cta) a la vista. */
+export function useCtaVisible() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -13,7 +13,7 @@ export function useBuyButtonVisible() {
       }
       setVisible(onScreen.size > 0);
     });
-    document.querySelectorAll('[data-buy]').forEach((button) => observer.observe(button));
+    document.querySelectorAll('[data-cta]').forEach((button) => observer.observe(button));
     return () => observer.disconnect();
   }, []);
 
