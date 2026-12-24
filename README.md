@@ -101,6 +101,7 @@ Hay un commit por cada cambio de diseño (`git log --oneline`) y una etiqueta po
 | `version-5` | Favicon |
 | `version-6` | Casos de éxito |
 | `version-7` | Última versión centrada en el ebook, con WhatsApp |
+| `version-8` | Nuevo enfoque: programas y diagnóstico |
 
 ## Contenido protegido
 
