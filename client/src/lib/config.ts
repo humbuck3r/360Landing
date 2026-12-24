@@ -11,11 +11,14 @@ export const whatsappLink = (message: string) =>
 /** Teléfono para mostrar: 5492616659200 → +54 9 261 665-9200. */
 export const phone = whatsapp.replace(/^54(9)(\d{3})(\d{3})(\d{4})$/, '+54 $1 $2 $3-$4');
 
+/** Agenda del diagnóstico. VITE_CALENDLY_URL permite cambiarla; definida pero vacía, se coordina por WhatsApp. */
+const calendly: string = env.VITE_CALENDLY_URL ?? 'https://calendly.com/empleabilidad360oilgas/asesoriasincosto';
+
 export const links = {
   instagram: env.VITE_INSTAGRAM_URL || '',
   whatsapp: whatsappLink('Hola, vengo de la web de Empleabilidad 360° y tengo una consulta.'),
   /** Agenda para incrustar, sin la presentación del evento, que ya está contada en la landing. */
-  calendly: env.VITE_CALENDLY_URL && `${env.VITE_CALENDLY_URL}?hide_event_type_details=1&embed_type=Inline&embed_domain=${location.hostname}`,
+  calendly: calendly && `${calendly}?hide_event_type_details=1&embed_type=Inline&embed_domain=${location.hostname}`,
   // Vacío = no se muestra.
   linkedin: env.VITE_LINKEDIN_URL || '',
   // Otras webs del proyecto. Vacío = no se muestra el enlace.

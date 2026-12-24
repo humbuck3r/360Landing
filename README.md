@@ -46,7 +46,7 @@ Los archivos `.env` no se suben al repositorio. Después de cambiar uno, hay que
 | --- | --- |
 | `VITE_API_URL` | Dirección de la API |
 | `VITE_INSTAGRAM_URL`, `VITE_LINKEDIN_URL` | Redes del pie. Vacío = no se muestra |
-| `VITE_CALENDLY_URL` | Agenda del diagnóstico. Vacío = se coordina por WhatsApp |
+| `VITE_CALENDLY_URL` | Agenda del diagnóstico. Si falta la línea, se usa la de Empleabilidad 360°; vacía = se coordina por WhatsApp |
 | `VITE_WHATSAPP_NUMBER` | WhatsApp de contacto, con código de país y sin espacios. Vacío = no se muestra |
 | `VITE_SIMULATOR_URL` | Dirección del simulador. Vacío = no se muestran sus enlaces |
 | `VITE_EBOOK_URL` | Dirección de la landing del ebook. Vacío = no se muestran sus enlaces |
