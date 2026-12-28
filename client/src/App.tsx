@@ -14,12 +14,14 @@ import { Programs } from './components/sections/Programs';
 import { Services } from './components/sections/Services';
 import { Simulator } from './components/sections/Simulator';
 import { Terms } from './components/sections/Terms';
+import { useInitialHash } from './hooks/useInitialHash';
 import { useOffer } from './hooks/useOffer';
 import { useReveal } from './hooks/useReveal';
 
 export function App() {
   const offer = useOffer();
   useReveal();
+  useInitialHash();
 
   return (
     <>
