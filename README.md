@@ -9,7 +9,7 @@ Página principal de Empleabilidad 360° Oil & Gas. Presenta el Método 360°, l
 | `client/` | Landing en React, con Vite, TypeScript y CSS Modules | 5175 |
 | `server/` | API en Next.js, que informa el precio del ebook | 4002 |
 
-No usa base de datos: la landing no guarda datos de los visitantes.
+No usa base de datos propia: el formulario previo a la agenda se guarda en la del simulador.
 
 ## Instalación
 
@@ -48,7 +48,7 @@ Los archivos `.env` no se suben al repositorio. Después de cambiar uno, hay que
 | `VITE_INSTAGRAM_URL`, `VITE_LINKEDIN_URL` | Redes del pie. Vacío = no se muestra |
 | `VITE_CALENDLY_URL` | Agenda del diagnóstico. Si falta la línea, se usa la de Empleabilidad 360°; vacía = se coordina por WhatsApp |
 | `VITE_WHATSAPP_NUMBER` | WhatsApp de contacto, con código de país y sin espacios. Vacío = no se muestra |
-| `VITE_SIMULATOR_URL` | Dirección del simulador. Vacío = no se muestran sus enlaces |
+| `VITE_SIMULATOR_URL` | Dirección del simulador. Vacío = no se muestran sus enlaces ni se guardan los formularios |
 | `VITE_EBOOK_URL` | Dirección de la landing del ebook. Vacío = no se muestran sus enlaces |
 
 **`server/.env`**
@@ -80,13 +80,10 @@ Los archivos `.env` no se suben al repositorio. Después de cambiar uno, hay que
 
 ## Formulario previo a la agenda
 
-Antes del calendario se piden los datos y cuatro preguntas. No se guardan en esta web: viajan a Calendly y llegan con cada reserva. Calendly los ubica por el orden de las preguntas del evento, así que tienen que estar así:
+Antes del calendario se piden los datos y cuatro preguntas. Al enviarlo:
 
-1. Ubicación, provincia y localidad
-2. Contacto de WhatsApp
-3. Respuestas del formulario (tipo "varias líneas"). Sin esta pregunta, las cuatro respuestas no llegan.
-
-Si cambia ese orden, ajustar `calendlyLink` en `client/src/lib/config.ts`.
+- **Se guarda en el simulador** (`POST /api/form-requests`) y se ve en su panel, en "Datos de formulario", aunque la persona después no elija horario. Hace falta que el simulador esté publicado, que `VITE_SIMULATOR_URL` sea su dirección y que `LANDING_ORIGIN`, en el `server/.env` del simulador, sea la de esta landing. Si no responde, la persona igual puede agendar.
+- **Completa la reserva de Calendly**, que ubica los datos por el orden de las preguntas del evento: la 2 es el WhatsApp. Si se agrega una tercera, de varias líneas, también recibe las cuatro respuestas. Si cambia ese orden, ajustar `calendlyLink` en `client/src/lib/config.ts`.
 
 ## Publicar
 
@@ -116,6 +113,7 @@ Hay un commit por cada cambio de diseño (`git log --oneline`) y una etiqueta po
 | `version-11` | Agenda de Calendly en el diagnóstico |
 | `version-12` | Antes de los cambios pedidos el 28/12 |
 | `version-13` | Cambios pedidos el 28/12: planes, servicios, formulario, aviso inicial y términos |
+| `version-14` | Título sobre el video, texto nuevo del aviso inicial y formularios guardados en el simulador |
 
 ## Contenido protegido
 

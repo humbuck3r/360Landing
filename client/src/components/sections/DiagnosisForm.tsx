@@ -10,7 +10,7 @@ interface Props {
   onSubmit: (request: DiagnosisRequest) => void;
 }
 
-/** Preguntas previas a la agenda. Los datos no se guardan en la landing: viajan a la reserva. */
+/** Preguntas previas a la agenda. Los datos se guardan en el simulador y viajan a la reserva. */
 export function DiagnosisForm({ initial, submitLabel, onSubmit }: Props) {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -51,6 +51,10 @@ export function DiagnosisForm({ initial, submitLabel, onSubmit }: Props) {
         </label>
       ))}
       <button className={styles.submit}>{submitLabel}</button>
+      <p className={styles.legal}>
+        Al continuar, aceptás que guardemos tus datos para contactarte, según los{' '}
+        <a href="#terminos" target="_blank" rel="noopener">términos y condiciones</a>.
+      </p>
     </form>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { diagnosisSteps } from '../../content/landing';
 import { calendlyLink, diagnosisWhatsappLink, type DiagnosisRequest } from '../../lib/config';
+import { saveFormRequest } from '../../lib/formRequests';
 import { Section } from '../ui/Section';
 import { DiagnosisForm } from './DiagnosisForm';
 import styles from './Diagnosis.module.css';
@@ -17,6 +18,7 @@ export function Diagnosis() {
 
   const handleSubmit = (data: DiagnosisRequest) => {
     setRequest(data);
+    void saveFormRequest(data);
     if (calendlyLink(data)) setScheduling(true);
     else window.open(diagnosisWhatsappLink(data), '_blank', 'noopener');
   };
