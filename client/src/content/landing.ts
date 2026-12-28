@@ -1,3 +1,5 @@
+import { formatPrice } from '../lib/offer';
+
 // Textos de la landing. Las imágenes están en client/public/images.
 export const images = {
   logo: '/images/logo.png',
@@ -14,9 +16,9 @@ export const introVideo = '/videos/presentacion.mp4';
 export const trust = [
   { value: '+10 años', text: 'en Recursos Humanos' },
   { value: '8 años', text: 'en Oil & Gas' },
-  { value: 'Techint y PECOM', text: 'donde lideré selección' },
+  { value: 'Techint y PECOM', text: 'donde lideré el área de Reclutamiento y Selección' },
   { value: '78 personas', text: 'acompañadas en 2026' },
-  { value: '100% online', text: 'No vendemos puestos' },
+  { value: '100% online', text: 'No ofrecemos contrataciones' },
 ];
 
 export const problems = [
@@ -68,23 +70,35 @@ export const programs = [
     moment: 'Quiero entrar', name: 'Base 360°', price: 180000, duration: '15 días', featured: false,
     summary: '3 encuentros grupales · armás tus herramientas con nuestras plantillas',
     includes: ['Diagnóstico y calendario día por día', 'CV, LinkedIn y carta: los corregimos y aprobamos', 'Guía de foto y de empresas objetivo', 'Preparación para entrevistas', 'Consultas por WhatsApp 2 días por semana'],
+    idealFor: 'Etapas iniciales · Transiciones · Perfiles sin avances',
   },
   {
     moment: 'Quiero volver o cambiar', name: 'Profesional 360°', price: 350000, duration: '30 días', featured: true,
     summary: '5 sesiones individuales · te entregamos las herramientas listas',
     includes: ['CV, carta, foto y LinkedIn hechos por el equipo', '4 empresas objetivo', 'Simulacro de entrevista con devolución', 'Cómo evaluar una oferta y tus primeros 30 días', 'Consultas por WhatsApp 3 días por semana'],
+    idealFor: 'Técnicos y profesionales con experiencia · Reposicionamiento',
   },
   {
     moment: 'Quiero crecer', name: 'Premium 360°', price: 550000, duration: '45 días', featured: false,
     summary: '9 sesiones individuales · seguimiento semanal',
     includes: ['Todo lo del Profesional', '2 CV adaptados y 10 empresas objetivo', '2 simulacros y preparaciones exprés', 'Marca personal, negociación y plan de carrera', 'Consultas de lunes a viernes'],
+    idealFor: 'Cambios profundos · Búsquedas activas · Procesos complejos',
   },
 ];
 
 export const services = [
-  { name: 'CV profesional', price: 50000 },
-  { name: 'LinkedIn', price: 60000 },
-  { name: 'Pack CV + LinkedIn', price: 90000 },
+  {
+    name: 'Optimización de CV (formato ATS)', price: 50000,
+    description: 'Rediseño estratégico de tu CV para que pase los filtros automáticos (ATS) que usan las empresas de Oil & Gas y llegue a manos de un reclutador.',
+  },
+  {
+    name: 'Optimización de LinkedIn', price: 60000,
+    description: 'Ajuste completo de tu perfil (titular, extracto, experiencia, palabras clave) para que se posicione mejor en las búsquedas de reclutadores del sector.',
+  },
+  {
+    name: 'Combo CV + LinkedIn', price: 90000,
+    description: 'Optimización conjunta de tu CV y tu perfil de LinkedIn, para que ambas herramientas trabajen alineadas en tu búsqueda.',
+  },
 ];
 
 export const faq = [
@@ -104,14 +118,107 @@ export const diagnosisSteps = [
   { title: 'Tu próximo paso', text: 'a veces alcanza con el e-book' },
 ];
 
-// Son los términos del ebook. Faltan los de los programas y servicios.
-// El punto 8 (Contacto) lleva un link y está en components/sections/Terms.tsx.
-export const terms = [
-  { title: 'Producto', text: 'El Método 360° – Empleabilidad Oil & Gas es un producto digital creado por Juan Pablo Ibarra. Incluye un ebook en formato digital con ejercicios prácticos, un encuentro grupal online único de 45 minutos y acceso gratuito a la comunidad de WhatsApp Empleabilidad 360°.' },
-  { title: 'Compra y pago', text: 'La compra y el pago se realizan a través de la plataforma Hotmart, que procesa la transacción de forma segura. El precio publicado está expresado en pesos argentinos (ARS). Los medios de pago disponibles son los que ofrece Hotmart al momento de la compra.' },
-  { title: 'Entrega', text: 'Al tratarse de un producto digital, no hay envío físico. Una vez confirmado el pago, recibirás el acceso al material en el correo electrónico que ingresaste al comprar. Si no lo recibís, revisá la carpeta de spam o escribinos.' },
-  { title: 'Encuentro grupal', text: 'El encuentro grupal es un beneficio exclusivo para compradores. Se realiza una única vez, de forma online y con una duración de 45 minutos. La fecha y el horario se comunican a los compradores por los canales de contacto del proyecto. No participar del encuentro no da derecho a reprogramación individual ni a reembolso.' },
-  { title: 'Uso del material', text: 'El material es para uso personal. No está permitido copiarlo, revenderlo, compartirlo ni distribuirlo, total o parcialmente, sin autorización por escrito del autor. Todos los contenidos están protegidos por los derechos de propiedad intelectual.' },
-  { title: 'Alcance y resultados', text: 'Empleabilidad 360° no es una agencia de empleo ni un servicio de colocación laboral. El Método 360° brinda herramientas para gestionar la empleabilidad y el desarrollo profesional, pero no garantiza contrataciones, entrevistas, ingresos a empresas ni resultados económicos. Los resultados dependen de la aplicación personal de cada persona y de las condiciones del mercado.' },
-  { title: 'Reembolsos', text: 'Las solicitudes de reembolso se gestionan a través de Hotmart, de acuerdo con su política de garantía vigente y con la normativa de defensa del consumidor aplicable.' },
+// Preguntas del formulario previo a la agenda. Además pide nombre y apellido, correo y WhatsApp.
+export const diagnosisQuestions = [
+  { question: '¿Cuál es tu objetivo?', options: ['Ingresar a la industria', 'Reinsertarme', 'Desarrollo profesional'] },
+  { question: '¿Qué te frena hoy?', options: ['CV', 'LinkedIn', 'Entrevistas', 'Todos'] },
+  {
+    question: '¿Qué plan te interesa?',
+    options: [...programs.map((program) => `${program.name} · ${formatPrice(program.price)}`), 'Todavía no lo sé'],
+  },
+  { question: '¿Cuándo te gustaría arrancar?', options: ['Ya mismo', 'En 2 a 4 semanas', 'Más adelante'] },
+];
+
+interface Term {
+  title: string;
+  text: string;
+  list?: string[];
+  closing?: string;
+}
+
+// Copiados de la landing anterior. El aviso final está en components/sections/Terms.tsx.
+export const terms: Term[] = [
+  {
+    title: 'Aceptación',
+    text: 'Al acceder y contratar los servicios de Empleabilidad 360° Oil & Gas, aceptás estos términos y condiciones en su totalidad.',
+  },
+  {
+    title: 'Servicios',
+    text: 'Empleabilidad 360° Oil & Gas ofrece servicios orientados al desarrollo profesional y mejora de la empleabilidad dentro de la industria, incluyendo:',
+    list: [
+      'Optimización de CV (formato ATS)',
+      'Optimización de perfil de LinkedIn',
+      'Simulación de entrevistas laborales',
+      'Mentorías y asesorías personalizadas',
+      'Programas de empleabilidad (Base, Profesional y Premium)',
+      'Recursos educativos (ebook y materiales de formación)',
+    ],
+    closing: 'Importante: La contratación de estos servicios no garantiza la obtención de empleo.',
+  },
+  {
+    title: 'Naturaleza del servicio',
+    text: 'Empleabilidad 360° Oil & Gas no es una bolsa de trabajo, ni una consultora de reclutamiento.',
+    list: [
+      'No se envían CVs a empresas',
+      'No se intermedia en procesos de selección',
+      'No se garantiza ingreso a ninguna compañía',
+    ],
+    closing: 'El enfoque es estratégico: mejorar tu posicionamiento y toma de decisiones en el mercado laboral.',
+  },
+  {
+    title: 'Recopilación y uso de datos',
+    text: 'Para brindar el servicio, se recopilan datos personales tales como:',
+    list: [
+      'Nombre completo',
+      'Correo electrónico',
+      'Número de contacto',
+      'Información laboral y académica',
+      'Objetivos profesionales',
+    ],
+    closing: 'Estos datos serán utilizados exclusivamente para el desarrollo del servicio contratado. Se garantiza confidencialidad de la información, no cesión a terceros sin consentimiento y uso únicamente con fines profesionales. Se implementan medidas de seguridad para proteger la información frente a accesos no autorizados.',
+  },
+  {
+    title: 'Responsabilidad del cliente',
+    text: 'Al contratar los servicios, el cliente se compromete a:',
+    list: [
+      'Proporcionar información veraz y actualizada',
+      'Cumplir con los tiempos y entregables solicitados',
+      'Participar activamente del proceso',
+      'No utilizar el material entregado con fines indebidos',
+    ],
+    closing: 'El resultado del proceso depende en gran parte del nivel de compromiso del cliente.',
+  },
+  {
+    title: 'Limitación de responsabilidad',
+    text: 'Empleabilidad 360° Oil & Gas no garantiza resultados específicos en procesos de selección. La inserción laboral depende de múltiples factores externos, entre ellos:',
+    list: [
+      'Situación del mercado laboral',
+      'Nivel de competencia',
+      'Perfil profesional del candidato',
+      'Decisiones de las empresas',
+      'Nivel de ejecución en la búsqueda',
+    ],
+    closing: 'El servicio brinda estrategia, herramientas y acompañamiento, pero no controla los resultados finales.',
+  },
+  {
+    title: 'Ámbito de aplicación',
+    text: 'Estos términos aplican a clientes en Argentina y otros países donde el servicio pueda ser contratado de manera remota.',
+  },
+  {
+    title: 'Legislación aplicable',
+    text: 'El servicio se rige por la normativa vigente en la República Argentina, incluyendo:',
+    list: [
+      'Ley N° 25.326 de Protección de Datos Personales',
+      'Decreto Reglamentario N° 1558/2001',
+      'Normativas de la Dirección Nacional de Protección de Datos Personales',
+    ],
+  },
+  {
+    title: 'Reembolsos',
+    text: 'Los servicios cuentan con un plazo de 7 días corridos desde la compra para solicitar reembolso. Luego de ese período, no se realizan devoluciones, especialmente en servicios ya iniciados o entregados.',
+  },
+  {
+    title: 'Modificaciones',
+    text: 'Empleabilidad 360° Oil & Gas se reserva el derecho de modificar estos términos en cualquier momento. Las modificaciones entrarán en vigencia desde su publicación.',
+  },
 ];

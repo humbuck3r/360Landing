@@ -1,0 +1,18 @@
+.form { display: grid; gap: 1.125rem; padding: 1.75rem 1.5rem; border-radius: 24px; background: var(--white); color: var(--charcoal); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 50%); }
+.form h3 { font-size: 1.5rem; font-weight: 700; line-height: 2rem; }
+.form label { display: grid; gap: 0.375rem; font-weight: 700; }
+.form :is(input, select) { width: 100%; min-width: 0; min-height: 3rem; padding: 0 0.875rem; border: 1px solid #7d8784; border-radius: 10px; background: var(--white); color: var(--charcoal); font: 400 1rem/1.5rem var(--body); }
+.form :is(input, select):focus-visible { border-color: var(--primary); outline: 3px solid var(--primary); outline-offset: 1px; }
+.pair { display: grid; gap: 1.125rem; }
+.submit { min-height: 3.25rem; margin-top: 0.5rem; border: 0; border-radius: 10px; background: var(--buy); color: var(--white); font: 700 1rem/1.5rem var(--body); cursor: pointer; }
+.submit:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+@media (min-width: 40rem) {
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+  .form { padding: 2.5rem; }
+}
+@media (hover: hover) {
+  .submit:hover { background: var(--buy-dark); }
+}

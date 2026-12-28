@@ -8,7 +8,8 @@ const items = [
   { id: 'metodo', label: 'Método' },
   ...(links.simulator ? [{ id: 'simulador', label: 'Simulador' }] : []),
   { id: 'casos', label: 'Casos' },
-  { id: 'programas', label: 'Programas' },
+  { id: 'planes', label: 'Planes' },
+  { id: 'servicios', label: 'Servicios' },
   { id: 'preguntas', label: 'Preguntas' },
 ];
 const ids = items.map((item) => item.id);

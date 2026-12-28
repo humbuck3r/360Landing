@@ -25,8 +25,12 @@ export function Hero() {
           </div>
         </div>
         <div className={styles.video}>
-          <VideoPlayer src={introVideo} poster={images.video} label="Fui reclutador en Oil & Gas: por esto no te llaman" />
-          <p>Mirá en 40 segundos cómo trabajamos</p>
+          <VideoPlayer
+            src={introVideo}
+            poster={images.video}
+            title={'Fui reclutador en Oil\u00a0&\u00a0Gas: por esto no te llaman'}
+            caption="Mirá en 40 segundos cómo trabajamos"
+          />
         </div>
       </div>
       <ul className={styles.trust}>

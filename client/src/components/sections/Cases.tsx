@@ -6,7 +6,7 @@ import styles from './Cases.module.css';
 export function Cases() {
   return (
     <Section id="casos">
-      <Eyebrow>Casos de éxito</Eyebrow>
+      <Eyebrow>Algunos de nuestros casos de éxito</Eyebrow>
       <h2 className={styles.title}>Personas que dejaron de postularse al voleo</h2>
       <ul className={styles.cards} data-reveal="wait">
         {cases.map((item) => (

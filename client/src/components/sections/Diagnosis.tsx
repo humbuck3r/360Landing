@@ -1,13 +1,26 @@
-import { useState } from 'react';
-import { diagnosisSteps, programs } from '../../content/landing';
-import { links, whatsappLink } from '../../lib/config';
-import { ButtonLink } from '../ui/ButtonLink';
-import { Icon } from '../ui/Icon';
+import { useEffect, useRef, useState } from 'react';
+import { diagnosisSteps } from '../../content/landing';
+import { calendlyLink, diagnosisWhatsappLink, type DiagnosisRequest } from '../../lib/config';
 import { Section } from '../ui/Section';
+import { DiagnosisForm } from './DiagnosisForm';
 import styles from './Diagnosis.module.css';
 
-/** Agenda de Calendly. Mientras no haya link (VITE_CALENDLY_URL), el diagnóstico se coordina por WhatsApp. */
+/** Formulario corto y, al completarlo, la agenda. Sin agenda configurada, los datos van por WhatsApp. */
 export function Diagnosis() {
+  const [request, setRequest] = useState<DiagnosisRequest | null>(null);
+  const [scheduling, setScheduling] = useState(false);
+  const agenda = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (scheduling) agenda.current?.focus();
+  }, [scheduling]);
+
+  const handleSubmit = (data: DiagnosisRequest) => {
+    setRequest(data);
+    if (calendlyLink(data)) setScheduling(true);
+    else window.open(diagnosisWhatsappLink(data), '_blank', 'noopener');
+  };
+
   return (
     <Section id="diagnostico" tone="green" className={styles.content}>
       <div>
@@ -22,36 +35,21 @@ export function Diagnosis() {
           ))}
         </ol>
       </div>
-      {/* data-cta: con la agenda a la vista, la barra fija del celular se esconde. */}
+      {/* data-cta: con esto a la vista, la barra fija del celular se esconde. */}
       <div data-cta>
-        {links.calendly ? (
-          <iframe src={links.calendly} title="Elegí el horario de tu diagnóstico" loading="lazy" className={styles.calendar} />
+        {request && scheduling ? (
+          <div ref={agenda} tabIndex={-1} className={styles.agenda}>
+            <iframe src={calendlyLink(request)} title="Elegí el horario de tu diagnóstico" className={styles.calendar} />
+            <button type="button" onClick={() => setScheduling(false)} className={styles.back}>Corregir mis datos</button>
+          </div>
         ) : (
-          <WhatsAppRequest />
+          <DiagnosisForm
+            initial={request}
+            submitLabel={calendlyLink() ? 'Elegir día y horario' : 'Enviar por WhatsApp'}
+            onSubmit={handleSubmit}
+          />
         )}
       </div>
     </Section>
-  );
-}
-
-/** Arma el mensaje de WhatsApp con el momento elegido. */
-function WhatsAppRequest() {
-  const [moment, setMoment] = useState('');
-  const message = `Hola, quiero agendar mi diagnóstico sin costo.${moment && ` Mi momento: ${moment.toLowerCase()} en Oil & Gas.`}`;
-
-  return (
-    <div className={styles.card}>
-      <fieldset className={styles.moments}>
-        <legend>¿En qué momento estás?</legend>
-        {programs.map((program) => (
-          <label key={program.moment}>
-            <input type="radio" name="momento" checked={moment === program.moment} onChange={() => setMoment(program.moment)} />
-            {program.moment}
-          </label>
-        ))}
-      </fieldset>
-      <ButtonLink href={whatsappLink(message)}><Icon name="whatsapp" size={20} /> Pedir mi diagnóstico</ButtonLink>
-      <p className={styles.help}>Se abre WhatsApp con el mensaje listo, y acordamos el horario por ahí.</p>
-    </div>
   );
 }

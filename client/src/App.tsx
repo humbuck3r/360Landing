@@ -1,6 +1,7 @@
 import { DiagnosisBar } from './components/layout/DiagnosisBar';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
+import { WelcomeNotice } from './components/layout/WelcomeNotice';
 import { WhatsAppButton } from './components/layout/WhatsAppButton';
 import { Author } from './components/sections/Author';
 import { Cases } from './components/sections/Cases';
@@ -10,6 +11,7 @@ import { Hero } from './components/sections/Hero';
 import { Pillars } from './components/sections/Pillars';
 import { Problems } from './components/sections/Problems';
 import { Programs } from './components/sections/Programs';
+import { Services } from './components/sections/Services';
 import { Simulator } from './components/sections/Simulator';
 import { Terms } from './components/sections/Terms';
 import { useOffer } from './hooks/useOffer';
@@ -28,7 +30,8 @@ export function App() {
         <Pillars />
         <Simulator />
         <Cases />
-        <Programs offer={offer} />
+        <Programs />
+        <Services offer={offer} />
         <Author />
         <Faq />
         <Diagnosis />
@@ -37,6 +40,7 @@ export function App() {
       <Footer />
       <DiagnosisBar />
       <WhatsAppButton />
+      <WelcomeNotice />
     </>
   );
 }

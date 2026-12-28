@@ -1,6 +1,6 @@
 # Landing Empleabilidad 360°
 
-Página principal de Empleabilidad 360° Oil & Gas. Presenta el Método 360°, los tres programas de acompañamiento y los casos de éxito, y lleva a agendar un diagnóstico sin costo. También enlaza al simulador de empleabilidad y a la landing del ebook.
+Página principal de Empleabilidad 360° Oil & Gas. Presenta el Método 360°, los tres planes, los servicios individuales y los casos de éxito, y lleva a agendar un diagnóstico sin costo. También enlaza al simulador de empleabilidad y a la landing del ebook.
 
 ## Tecnología
 
@@ -65,7 +65,7 @@ Los archivos `.env` no se suben al repositorio. Después de cambiar uno, hay que
 | Qué | Dónde |
 | --- | --- |
 | Precio del ebook | `server/.env` |
-| Programas y servicios, con sus precios | `client/src/content/landing.ts` |
+| Planes y servicios, con sus precios; preguntas del formulario previo a la agenda | `client/src/content/landing.ts` |
 | Links, teléfono y direcciones de las otras webs | `client/.env` |
 | Problemas, pilares, casos de éxito, preguntas frecuentes, términos e imágenes | `client/src/content/landing.ts` |
 | Títulos y párrafos de cada sección | `client/src/components/sections/` |
@@ -77,6 +77,16 @@ Los archivos `.env` no se suben al repositorio. Después de cambiar uno, hay que
 
 - `GET /api/offer`: precio vigente, precio anterior, descuento y ahorro.
 - `GET /api/health`: estado del server.
+
+## Formulario previo a la agenda
+
+Antes del calendario se piden los datos y cuatro preguntas. No se guardan en esta web: viajan a Calendly y llegan con cada reserva. Calendly los ubica por el orden de las preguntas del evento, así que tienen que estar así:
+
+1. Ubicación, provincia y localidad
+2. Contacto de WhatsApp
+3. Respuestas del formulario (tipo "varias líneas"). Sin esta pregunta, las cuatro respuestas no llegan.
+
+Si cambia ese orden, ajustar `calendlyLink` en `client/src/lib/config.ts`.
 
 ## Publicar
 
@@ -104,6 +114,8 @@ Hay un commit por cada cambio de diseño (`git log --oneline`) y una etiqueta po
 | `version-9` | Video en la portada |
 | `version-10` | Rediseño visual: portada, casillas, casos, programas y diagnóstico |
 | `version-11` | Agenda de Calendly en el diagnóstico |
+| `version-12` | Antes de los cambios pedidos el 28/12 |
+| `version-13` | Cambios pedidos el 28/12: planes, servicios, formulario, aviso inicial y términos |
 
 ## Contenido protegido
 

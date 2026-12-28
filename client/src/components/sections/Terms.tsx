@@ -1,8 +1,6 @@
 import { useEffect } from 'react';
 import { terms } from '../../content/landing';
 import { useHash } from '../../hooks/useHash';
-import { links, phone } from '../../lib/config';
-import { externalProps } from '../../lib/links';
 import { Section } from '../ui/Section';
 import styles from './Terms.module.css';
 
@@ -19,9 +17,9 @@ export function Terms() {
 
   if (!open) return null;
   return (
-    <Section id="terminos" tone="soft" width="narrow">
+    <Section id="terminos" tone="soft" width="narrow" reveal={false}>
       <div className={styles.header}>
-        <h2>Términos y condiciones del e-book</h2>
+        <h2>Términos y condiciones</h2>
         <a href="#" className={styles.close}>Cerrar</a>
       </div>
       <div className={styles.items}>
@@ -29,17 +27,13 @@ export function Terms() {
           <div key={term.title}>
             <h3>{index + 1}. {term.title}</h3>
             <p>{term.text}</p>
+            {term.list && <ul>{term.list.map((item) => <li key={item}>{item}</li>)}</ul>}
+            {term.closing && <p>{term.closing}</p>}
           </div>
         ))}
-        <div>
-          <h3>{terms.length + 1}. Contacto</h3>
-          <p>
-            Para consultas sobre tu compra o el material, escribinos por Instagram a{' '}
-            <a href={links.instagram} {...externalProps(links.instagram)}>@empleabilidad.360.oilgas</a>
-            {links.whatsapp && <> o por WhatsApp al <a href={links.whatsapp} {...externalProps(links.whatsapp)}>{phone}</a></>}.
-          </p>
-        </div>
-        <p className={styles.last}>Al realizar la compra, aceptás estos términos y condiciones.</p>
+        <p className={styles.last}>
+          Al contratar cualquiera de los servicios, el cliente declara haber leído, comprendido y aceptado estos términos y condiciones.
+        </p>
       </div>
     </Section>
   );
