@@ -28,8 +28,7 @@ export function Hero() {
           <VideoPlayer
             src={introVideo}
             poster={images.video}
-            title={'Fui reclutador en Oil\u00a0&\u00a0Gas: por esto no te llaman'}
-            caption="Mirá en 40 segundos cómo trabajamos"
+            title={'Fui reclutador en Oil\u00a0&\u00a0Gas: por esto no\u00a0te\u00a0llaman'}
           />
         </div>
       </div>

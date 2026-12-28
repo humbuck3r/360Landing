@@ -1,12 +1,11 @@
-.player { width: 17.5rem; max-width: 100%; text-align: center; }
-.poster { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-.frame { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #000; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 60%); object-fit: cover; }
-.title { margin-top: 1.25rem; font: 700 1.125rem/1.5rem var(--heading); text-wrap: balance; }
-.caption { margin-top: 0.75rem; min-height: 3rem; color: var(--muted-foreground); }
-.play { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; margin-top: 0.75rem; padding: 0 1.25rem; border: 0; border-radius: 10px; background: var(--white); color: var(--charcoal); font: 700 1rem/1.5rem var(--body); cursor: pointer; }
-.play:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 3px; }
+.frame { display: block; width: 17.5rem; max-width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #000; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 60%); object-fit: cover; }
+.poster { position: relative; display: block; max-width: 100%; padding: 0; border: 0; border-radius: 16px; background: none; color: var(--white); text-align: left; cursor: pointer; }
+.poster:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 3px; }
+.overlay { position: absolute; inset: auto 0 0; display: grid; justify-items: start; gap: 0.875rem; padding: 5rem 1.25rem 1.25rem; border-radius: 0 0 16px 16px; background: linear-gradient(to top, rgb(0 0 0 / 85%) 45%, transparent); }
+.title { font: 700 1.125rem/1.5rem var(--heading); }
+.play { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.25rem; border-radius: 10px; background: var(--white); color: var(--charcoal); font: 700 1rem/1.5rem var(--body); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .poster img, .play { transition: scale 0.3s; }
-  .poster:hover img, .play:hover { scale: 1.02; }
+  .play { transition: scale 0.3s; }
+  .poster:hover .play { scale: 1.04; }
 }
