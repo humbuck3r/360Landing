@@ -13,8 +13,8 @@ export function WelcomeNotice() {
 
   return (
     <dialog ref={dialog} aria-labelledby="aviso" onClose={() => localStorage.setItem(storageKey, '1')} className={styles.notice}>
-      <h2 id="aviso">Empleabilidad 360° no es una bolsa de trabajo</h2>
-      <p>No ofrecemos empleo ni recibimos CV para búsquedas. Te preparamos para que el sector te vea y generes tus oportunidades.</p>
+      <h2 id="aviso">Empleabilidad 360° Oil &amp; Gas no es una bolsa de trabajo</h2>
+      <p>No ofrecemos empleo ni recibimos CV para búsquedas.</p>
       <form method="dialog"><button className={styles.button}>Continuar</button></form>
     </dialog>
   );
